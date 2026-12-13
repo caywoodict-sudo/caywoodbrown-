@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { CMS_TAGS, revalidateCms } from '@/lib/revalidate'
+import { commentEmails } from '@/lib/email/hooks'
 
 // When a comment changes, refresh the article or event page it belongs to.
 const revalidateComment = async ({ doc, req }: { doc: any; req: any }) => {
@@ -30,7 +31,7 @@ export const Comments: CollectionConfig = {
     description: 'Public comments wait here as Pending until a staff member approves them.',
   },
   hooks: {
-    afterChange: [revalidateComment],
+    afterChange: [revalidateComment, commentEmails],
     afterDelete: [revalidateComment],
   },
   access: {

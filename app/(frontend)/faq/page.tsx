@@ -162,8 +162,8 @@ export default function FAQPage() {
         <HeroFoliage />
         <div className="relative z-10 mx-auto max-w-5xl">
           <p className="home-label text-[#c7ed9f] mb-4">Answers & Clarity</p>
-          <h1 className="home-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-3xl leading-[1.1]">
-            Frequently Asked Questions
+          <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-medium leading-[1.08] tracking-tight">
+            Frequently asked <span className="text-[#f6ce40]">questions</span>
           </h1>
           <p className="home-copy text-[#f7f2e7]/80 text-lg sm:text-xl mt-6 max-w-2xl leading-relaxed">
             Everything you need to know about our youth digital training, music labs, addiction rehabilitation, volunteer opportunities, and governance.
@@ -259,14 +259,14 @@ export default function FAQPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00521a] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#173421] transition-colors"
+              className="home-button inline-flex items-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Contact Support</span>
             </Link>
             <a
               href={`mailto:${settings.officialEmail}`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#00521a]/30 text-[#00521a] text-xs font-bold uppercase tracking-wider hover:bg-[#00521a] hover:text-white transition-colors"
+              className="home-button home-button-outline inline-flex items-center gap-2"
             >
               <span>Email Our Directors</span>
             </a>
@@ -295,7 +295,7 @@ export default function FAQPage() {
             </Link>
             <Link
               href="/about"
-              className="home-button-outline inline-flex items-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white"
+              className="home-button-outline inline-flex items-center gap-2 hover:bg-[#00521a] hover:text-white"
             >
               <span>About the Founder</span>
               <ArrowRight className="h-4 w-4" />

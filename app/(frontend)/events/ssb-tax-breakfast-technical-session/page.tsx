@@ -84,13 +84,10 @@ export default function SSBEventRecapPage() {
             <span>Back to All Outreaches &amp; Events</span>
           </Link>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#f6ce40] text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Official Event Recap · September 2026</span>
-          </div>
+          <p className="home-label mb-4 text-[#c7ed9f]">Official Event Recap · September 2026</p>
 
           <h1 className="font-serif text-[clamp(2.3rem,4.5vw,4.4rem)] font-medium leading-[1.12] text-[#faf7f0] max-w-4xl">
-            EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION <span className="inline-block">🇳🇬</span>
+            SSB tax breakfast: <span className="text-[#f6ce40]">technical session recap</span>
           </h1>
 
           <p className="mt-4 text-base sm:text-xl text-[#f6ce40] font-semibold max-w-3xl leading-relaxed">
@@ -238,7 +235,7 @@ export default function SSBEventRecapPage() {
       </section>
 
       {/* ─── 3. INTERACTIVE PHOTO GALLERY (43 PHOTOS) ─── */}
-      <section className="py-16 bg-[#f3ede0]/70 border-t border-[#00521a]/10">
+      <section className="py-16 bg-[#f2ebd9]/70 border-t border-[#00521a]/10">
         <div className="home-shell max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] block mb-2">

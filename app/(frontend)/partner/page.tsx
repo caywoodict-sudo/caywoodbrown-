@@ -79,7 +79,7 @@ export default function PartnerPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-16 space-y-4">
             <p className="home-label">Strategic Value</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Why Partner With Caywood Brown Foundation?
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -131,7 +131,7 @@ export default function PartnerPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-16 space-y-4">
             <p className="home-label">Collaborative Ecosystem</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Our Strategic Alliances
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -184,7 +184,7 @@ export default function PartnerPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-16 space-y-4">
             <p className="home-label">How to Engage</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Partnership Pathways
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -241,7 +241,7 @@ export default function PartnerPage() {
                 <div className="space-y-6">
                   <div>
                     <p className="home-label mb-2">Institutional Proposal</p>
-                    <h3 className="home-heading text-2xl sm:text-3xl font-bold text-[#173421]">
+                    <h3 className="home-heading text-2xl sm:text-3xl text-[#173421]">
                       Initiate a Partnership
                     </h3>
                     <p className="text-sm text-[#173421]/75 mt-1">
@@ -438,7 +438,7 @@ export default function PartnerPage() {
             </Link>
             <Link
               href="/contact"
-              className="home-button-outline inline-flex items-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white"
+              className="home-button-outline inline-flex items-center gap-2 hover:bg-[#00521a] hover:text-white"
             >
               <span>Speak to Our Directors</span>
               <ArrowRight className="h-4 w-4" />

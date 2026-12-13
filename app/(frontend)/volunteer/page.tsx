@@ -278,16 +278,13 @@ export default function VolunteerApplicationPage() {
       <section className="relative overflow-hidden bg-[#12291b] px-6 pb-20 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-28">
         <HeroFoliage />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#f6ce40] text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Official Application Portal</span>
-          </div>
+          <p className="home-label mb-4 text-[#c7ed9f]">Official Application Portal</p>
 
           <h1 className="font-serif text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.12] text-[#faf7f0]">
-            CAYWOOD BROWN FOUNDATION (CBF)
+            Volunteer <span className="text-[#f6ce40]">with us</span>
           </h1>
-          <p className="mt-3 font-serif text-2xl sm:text-3xl text-[#c7ed9f] font-normal tracking-wide uppercase">
-            Volunteer Application Form
+          <p className="mt-4 text-lg leading-relaxed text-[#f7f2e7]/85">
+            Caywood Brown Foundation volunteer application form
           </p>
 
           <p className="mt-5 text-sm sm:text-base text-[#faf7f0]/85 max-w-2xl mx-auto leading-relaxed">
@@ -1384,7 +1381,7 @@ export default function VolunteerApplicationPage() {
       )}
 
       {/* ─── 4. PHYSICAL & EMAIL SUBMISSION NOTICE ─── */}
-      <section className="py-16 bg-[#f3ede0] border-t border-[#00521a]/10">
+      <section className="py-16 bg-[#f2ebd9] border-t border-[#00521a]/10">
         <div className="home-shell max-w-4xl mx-auto">
           <div className="p-8 rounded-3xl bg-white border border-[#00521a]/15 shadow-sm space-y-4">
             <div className="flex items-center gap-3 text-[#00521a]">

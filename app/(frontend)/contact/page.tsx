@@ -82,7 +82,7 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-4">
                 <p className="home-label">Our Headquarters</p>
-                <h2 className="home-heading text-3xl sm:text-4xl font-bold text-[#173421]">
+                <h2 className="home-heading text-3xl sm:text-4xl text-[#173421]">
                   Reach Our Team
                 </h2>
                 <p className="home-copy text-base text-[#173421]/80 leading-relaxed">
@@ -176,7 +176,7 @@ export default function ContactPage() {
                 <div className="space-y-6">
                   <div>
                     <p className="home-label mb-2">Direct Message</p>
-                    <h3 className="home-heading text-2xl sm:text-3xl font-bold text-[#173421]">
+                    <h3 className="home-heading text-2xl sm:text-3xl text-[#173421]">
                       Send Us a Message
                     </h3>
                     <p className="text-sm text-[#173421]/75 mt-1">
@@ -333,7 +333,7 @@ export default function ContactPage() {
             </Link>
             <Link
               href="/about"
-              className="home-button-outline inline-flex items-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white"
+              className="home-button-outline inline-flex items-center gap-2 hover:bg-[#00521a] hover:text-white"
             >
               <span>Explore Our Story</span>
               <ArrowRight className="h-4 w-4" />

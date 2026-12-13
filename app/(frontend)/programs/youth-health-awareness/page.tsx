@@ -2,7 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import HeroFoliage from "@/components/hero-foliage"
 import {
   HeartPulse,
   Apple,
@@ -94,100 +94,75 @@ export default function YouthHealthAwarenessPage() {
   ]
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF7F0] text-[#142118]">
-      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521A) ─── */}
-      <section className="relative w-full py-24 md:py-32 bg-[#00521A] text-white overflow-hidden">
-        <BotanicalGraphic
-          variant="leaves"
-          color="#C7ED9F"
-          opacity={0.08}
-          className="top-0 right-0 w-[550px] h-[550px]"
-        />
-        <BotanicalGraphic
-          variant="sprouts"
-          color="#F6CE40"
-          opacity={0.06}
-          className="-bottom-16 -left-16 w-80 h-80"
-        />
+    <div className="home-page min-h-screen">
+      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521a) ─── */}
+      <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
+        <HeroFoliage />
 
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+        <div className="relative z-10 mx-auto max-w-5xl">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#F6CE40] text-xs font-bold uppercase tracking-widest backdrop-blur-md">
-              <HeartPulse className="w-4 h-4 text-[#F6CE40]" />
+            <p className="home-label mb-4 inline-flex items-center gap-2 text-[#c7ed9f]">
+              <HeartPulse className="w-4 h-4 text-[#f6ce40]" />
               <span>Adolescent Health &bull; School Campaigns</span>
-            </div>
+            </p>
 
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#F2EBD9] leading-[1.08]">
+            <h1 className="max-w-3xl font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.08] tracking-tight text-white">
               Youth Health <br />
-              <span className="text-[#F6CE40]">Awareness Program</span>
+              <span className="text-[#f6ce40]">Awareness Program</span>
             </h1>
 
-            <p className="text-[#F2EBD9]/90 text-lg sm:text-xl leading-relaxed">
+            <p className="max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
               Empowering young minds with the knowledge, values, and confidence to lead healthier, more responsible lives across secondary schools and community centers.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button
-                variant="faFlame"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-lg hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="#highlights">Explore Program Highlights</Link>
-              </Button>
-              <Button
-                variant="faWhiteOutline"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="/contact">Invite Us to Your School</Link>
-              </Button>
+              <Link href="#highlights" className="home-button home-button-flame">Explore Program Highlights</Link>
+              <Link href="/contact" className="home-button home-button-light-outline">Invite Us to Your School</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. STATS BANNER ─── */}
-      <section className="w-full bg-[#142118] text-white py-12 border-b border-[#C7ED9F]/20">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full bg-[#12291b] text-white py-12 border-b border-[#c7ed9f]/20">
+        <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">5,000+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Students Reached</div>
-              <p className="text-xs text-[#F2EBD9]/70">Secondary school sessions</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">5,000+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Students Reached</div>
+              <p className="text-xs text-[#f7f2e7]/70">Secondary school sessions</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">40+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Schools Visited</div>
-              <p className="text-xs text-[#F2EBD9]/70">Public & private schools</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">40+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Schools Visited</div>
+              <p className="text-xs text-[#f7f2e7]/70">Public & private schools</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">100%</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Safe & Confidential</div>
-              <p className="text-xs text-[#F2EBD9]/70">Zero-judgment Q&A spaces</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">100%</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Safe & Confidential</div>
+              <p className="text-xs text-[#f7f2e7]/70">Zero-judgment Q&A spaces</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">10,000+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Health Guides Given</div>
-              <p className="text-xs text-[#F2EBD9]/70">Take-home educational books</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">10,000+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Health Guides Given</div>
+              <p className="text-xs text-[#f7f2e7]/70">Take-home educational books</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 3. ABOUT SECTION (Authentic DB text) ─── */}
-      <section className="w-full py-20 bg-[#FAF7F0]">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full py-20 bg-[#faf7f0]">
+        <div className="home-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
                 INFORMED CHOICES &bull; EMPOWERED LIVES
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118] leading-tight">
+              <h2 className="home-heading text-[#173421]">
                 Shaping Informed Minds, Building Healthier Futures
               </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#142118]/80 leading-relaxed">
+              <div className="space-y-4 text-base sm:text-lg text-[#173421]/80 leading-relaxed">
                 <p>
                   At <strong>Caywood Brown Foundation</strong>, we believe that <strong>informed choices create empowered lives</strong>. Our <strong>Youth Health Awareness Program</strong> is designed to equip secondary school students with the knowledge, values, and confidence they need to take control of their health and well-being.
                 </p>
@@ -201,58 +176,58 @@ export default function YouthHealthAwarenessPage() {
 
               <div className="pt-4 flex items-center gap-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#00521A] text-[#F6CE40] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#00521a] text-[#f6ce40] flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Values-Based Guidance</h4>
-                    <p className="text-xs text-[#142118]/70">Culturally sensitive & ethical</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Values-Based Guidance</h4>
+                    <p className="text-xs text-[#173421]/70">Culturally sensitive & ethical</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#F47E28] text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#f47e28] text-white flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Medical Volunteer Network</h4>
-                    <p className="text-xs text-[#142118]/70">Doctors & certified nurses</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Medical Volunteer Network</h4>
+                    <p className="text-xs text-[#173421]/70">Doctors & certified nurses</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#F2EBD9] p-8 sm:p-10 rounded-3xl border border-[#00521A]/10 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#C7ED9F]/30 rounded-bl-full pointer-events-none" />
-              <h3 className="font-serif text-2xl font-bold text-[#00521A] mb-4">
+            <div className="lg:col-span-5 bg-[#f7f2e7] p-8 sm:p-10 rounded-3xl border border-[#00521a]/10 shadow-lg relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#c7ed9f]/30 rounded-bl-full pointer-events-none" />
+              <h3 className="font-serif text-2xl font-bold text-[#00521a] mb-4">
                 What Students Learn
               </h3>
-              <ul className="space-y-3.5 text-sm text-[#142118]/85">
+              <ul className="space-y-3.5 text-sm text-[#173421]/85">
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>How to resist destructive peer pressure with confidence</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Scientific facts regarding drug abuse and addiction triggers</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>The benefits of abstinence and self-control during teenage years</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Managing emotional turbulence, stress, and anxiety in school</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Hygiene routines that protect against preventable infections</span>
                 </li>
               </ul>
 
-              <div className="mt-8 pt-6 border-t border-[#00521A]/10">
+              <div className="mt-8 pt-6 border-t border-[#00521a]/10">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#00521A] font-bold hover:text-[#F47E28] transition-colors text-sm"
+                  className="inline-flex items-center gap-2 text-[#00521a] font-bold hover:text-[#f47e28] transition-colors text-sm"
                 >
                   <span>Book a health awareness outreach for your school</span>
                   <ArrowRight className="w-4 h-4" />
@@ -264,16 +239,16 @@ export default function YouthHealthAwarenessPage() {
       </section>
 
       {/* ─── 4. PROGRAM HIGHLIGHTS (6 Cards) ─── */}
-      <section id="highlights" className="w-full py-24 bg-white border-y border-[#00521A]/10">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section id="highlights" className="w-full py-24 bg-white border-y border-[#00521a]/10">
+        <div className="home-shell">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
               CAMPAIGN PILLARS
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118]">
+            <h2 className="home-heading text-[#173421]">
               Program Highlights
             </h2>
-            <p className="text-[#142118]/75 text-base sm:text-lg">
+            <p className="text-[#173421]/75 text-base sm:text-lg">
               Structured modules delivered by experienced educators and healthcare practitioners.
             </p>
           </div>
@@ -284,31 +259,31 @@ export default function YouthHealthAwarenessPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#FAF7F0] p-8 rounded-2xl border border-[#00521A]/10 hover:border-[#00521A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-[#faf7f0] p-8 rounded-2xl border border-[#00521a]/10 hover:border-[#00521a] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#00521A] text-[#F6CE40] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-xl bg-[#00521a] text-[#f6ce40] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#F47E28] bg-[#F47E28]/10 px-3 py-1 rounded-full uppercase">
+                      <span className="text-xs font-bold tracking-wider text-[#f47e28] bg-[#f47e28]/10 px-3 py-1 rounded-full uppercase">
                         {h.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-[#142118] mb-3 group-hover:text-[#00521A] transition-colors">
+                    <h3 className="font-serif text-xl font-bold text-[#173421] mb-3 group-hover:text-[#00521a] transition-colors">
                       {h.title}
                     </h3>
 
-                    <p className="text-sm text-[#142118]/80 leading-relaxed mb-6">
+                    <p className="text-sm text-[#173421]/80 leading-relaxed mb-6">
                       {h.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#00521A]/10 pt-4 space-y-2">
+                  <div className="border-t border-[#00521a]/10 pt-4 space-y-2">
                     {h.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#142118]/75">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521A] shrink-0 mt-0.5" />
+                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#173421]/75">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521a] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -321,40 +296,26 @@ export default function YouthHealthAwarenessPage() {
       </section>
 
       {/* ─── 5. CALL TO ACTION ─── */}
-      <section className="w-full py-20 bg-[#00521A] text-white text-center relative overflow-hidden">
+      <section className="w-full py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
         <BotanicalGraphic
           variant="sprouts"
-          color="#F6CE40"
+          color="#f6ce40"
           opacity={0.08}
           className="-top-12 -right-12 w-64 h-64"
         />
         <div className="container max-w-4xl mx-auto px-4 sm:px-8 relative z-10 space-y-6">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#F6CE40]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6ce40]">
             PROTECTING ADOLESCENT LIVES
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#F2EBD9] leading-tight">
+          <h2 className="home-heading text-[#f7f2e7]">
             Sponsor Health Booklets or Volunteer with our Medical Team
           </h2>
-          <p className="text-[#F2EBD9]/85 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-[#f7f2e7]/85 text-base sm:text-lg max-w-2xl mx-auto">
             Your support finances printed educational materials and first-aid supplies donated directly to secondary schools.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
-            <Button
-              variant="faGold"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-xl hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/donate">Sponsor School Kits</Link>
-            </Button>
-            <Button
-              variant="faWhiteOutline"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/volunteer">Volunteer as Health Worker</Link>
-            </Button>
+            <Link href="/donate" className="home-button home-button-gold">Sponsor School Kits</Link>
+            <Link href="/volunteer" className="home-button home-button-light-outline">Volunteer as Health Worker</Link>
           </div>
         </div>
       </section>

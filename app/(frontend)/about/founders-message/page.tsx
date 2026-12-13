@@ -51,7 +51,7 @@ export default function FoundersMessagePage() {
             </div>
 
             <div className="sticky top-28 space-y-6">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-xl border-4 border-white bg-[#006f62]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-xl border-4 border-white bg-[#12291b]">
                 <Image
                   src="/images/about/senator-scaled.jpg"
                   alt="Senator Dr. Ipalibo Harry Banigo"

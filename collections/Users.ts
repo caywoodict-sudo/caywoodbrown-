@@ -1,4 +1,8 @@
 import type { CollectionConfig } from 'payload'
+import { welcomeUserEmail } from '@/lib/email/hooks'
+import { passwordResetEmail } from '@/lib/email/templates'
+
+const SITE = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://caywoodbrownfoundation.org').replace(/\/$/, '')
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -12,6 +16,11 @@ export const Users: CollectionConfig = {
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
     tokenExpiration: 8 * 60 * 60,
+    forgotPassword: {
+      generateEmailSubject: () => passwordResetEmail({ url: '' }).subject,
+      generateEmailHTML: (args) =>
+        passwordResetEmail({ name: (args?.user as any)?.name, url: `${SITE}/admin/reset/${args?.token}` }).html,
+    },
   },
   access: {
     read: ({ req: { user } }) => Boolean(user),
@@ -25,6 +34,7 @@ export const Users: CollectionConfig = {
     delete: ({ req: { user } }) => user?.role === 'admin',
   },
   hooks: {
+    afterChange: [welcomeUserEmail],
     beforeChange: [
       async ({ data, operation, req }) => {
         // The very first account (Payload's create-first-user screen) must be an

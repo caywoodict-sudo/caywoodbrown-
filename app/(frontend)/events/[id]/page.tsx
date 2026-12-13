@@ -56,7 +56,7 @@ const eventDetails: Record<string, EventData> = {
     ],
   },
   "ssb-tax-breakfast-technical-session": {
-    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION 🇳🇬",
+    title: "SSB Tax Breakfast: Technical Session Recap",
     subtitle: "Sugar-Sweetened Beverages Legislation, Domestic Health Financing & NCD Prevention",
     category: "Public Health Policy & Advocacy",
     date: "September 2026",
@@ -218,10 +218,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
             <span>Back to all outreaches</span>
           </Link>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#f6ce40] text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{event.badgeText}</span>
-          </div>
+          <p className="home-label mb-4 text-[#c7ed9f]">{event.badgeText}</p>
 
           <h1 className="font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.12] text-[#faf7f0] max-w-4xl">
             {event.title}
@@ -337,7 +334,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                   </Link>
                   <Link
                     href="/donate"
-                    className="home-button-outline w-full inline-flex items-center justify-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white text-xs font-bold uppercase tracking-wider py-3"
+                    className="home-button-outline w-full inline-flex items-center justify-center gap-2 hover:bg-[#00521a] hover:text-white text-xs font-bold uppercase tracking-wider py-3"
                   >
                     <Heart className="w-4 h-4" />
                     <span>Support This Drive</span>

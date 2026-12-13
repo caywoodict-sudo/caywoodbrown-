@@ -2,7 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import HeroFoliage from "@/components/hero-foliage"
 import {
   GraduationCap,
   Briefcase,
@@ -113,100 +113,75 @@ export default function VolunteerismAcademyPage() {
   ]
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF7F0] text-[#142118]">
-      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521A) ─── */}
-      <section className="relative w-full py-24 md:py-32 bg-[#00521A] text-white overflow-hidden">
-        <BotanicalGraphic
-          variant="leaves"
-          color="#C7ED9F"
-          opacity={0.08}
-          className="top-0 right-0 w-[550px] h-[550px]"
-        />
-        <BotanicalGraphic
-          variant="sprouts"
-          color="#F6CE40"
-          opacity={0.06}
-          className="-bottom-16 -left-16 w-80 h-80"
-        />
+    <div className="home-page min-h-screen">
+      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521a) ─── */}
+      <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
+        <HeroFoliage />
 
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+        <div className="relative z-10 mx-auto max-w-5xl">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#F6CE40] text-xs font-bold uppercase tracking-widest backdrop-blur-md">
-              <GraduationCap className="w-4 h-4 text-[#F6CE40]" />
+            <p className="home-label mb-4 inline-flex items-center gap-2 text-[#c7ed9f]">
+              <GraduationCap className="w-4 h-4 text-[#f6ce40]" />
               <span>Flagship Initiative &bull; Career Acceleration</span>
-            </div>
+            </p>
 
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#F2EBD9] leading-[1.08]">
+            <h1 className="max-w-3xl font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.08] tracking-tight text-white">
               Graduate Internship & <br />
-              <span className="text-[#F6CE40]">Volunteerism Academy</span>
+              <span className="text-[#f6ce40]">Volunteerism Academy</span>
             </h1>
 
-            <p className="text-[#F2EBD9]/90 text-lg sm:text-xl leading-relaxed">
+            <p className="max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
               From Classroom to Career — Your Future Starts Here. Empowering unemployed graduates to take the lead with hands-on training, structured 6-month corporate internships, and permanent career transition support.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button
-                variant="faFlame"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-lg hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="#features">Explore Academy Features</Link>
-              </Button>
-              <Button
-                variant="faWhiteOutline"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="/contact">Host an Intern at Your Firm</Link>
-              </Button>
+              <Link href="#features" className="home-button home-button-flame">Explore Academy Features</Link>
+              <Link href="/contact" className="home-button home-button-light-outline">Host an Intern at Your Firm</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. KEY STATS BANNER ─── */}
-      <section className="w-full bg-[#142118] text-white py-12 border-b border-[#C7ED9F]/20">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full bg-[#12291b] text-white py-12 border-b border-[#c7ed9f]/20">
+        <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">80%+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Retention Rate</div>
-              <p className="text-xs text-[#F2EBD9]/70">Retained for full-time employment</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">80%+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Retention Rate</div>
+              <p className="text-xs text-[#f7f2e7]/70">Retained for full-time employment</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">6 Months</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Structured Placement</div>
-              <p className="text-xs text-[#F2EBD9]/70">In active partner firms</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">6 Months</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Structured Placement</div>
+              <p className="text-xs text-[#f7f2e7]/70">In active partner firms</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">100%</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Mentorship Coverage</div>
-              <p className="text-xs text-[#F2EBD9]/70">Paired with seasoned executives</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">100%</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Mentorship Coverage</div>
+              <p className="text-xs text-[#f7f2e7]/70">Paired with seasoned executives</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">Since 2017</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Proven Track Record</div>
-              <p className="text-xs text-[#F2EBD9]/70">Successful batches placed</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">Since 2017</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Proven Track Record</div>
+              <p className="text-xs text-[#f7f2e7]/70">Successful batches placed</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 3. OVERVIEW (Authentic DB text) ─── */}
-      <section className="w-full py-20 bg-[#FAF7F0]">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full py-20 bg-[#faf7f0]">
+        <div className="home-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
                 FROM CLASSROOM TO CAREER
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118] leading-tight">
+              <h2 className="home-heading text-[#173421]">
                 About The Volunteerism Academy
               </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#142118]/80 leading-relaxed">
+              <div className="space-y-4 text-base sm:text-lg text-[#173421]/80 leading-relaxed">
                 <p>
                   Through our flagship <strong>Volunteerism Academy</strong>, we mentor and support unemployed graduates by offering a structured six-month internship program designed to build workplace experience, character, and confidence. Participants are placed in partnering firms where they gain hands-on exposure, build networks, and develop the soft and technical skills needed to transition into full-time employment.
                 </p>
@@ -217,52 +192,52 @@ export default function VolunteerismAcademyPage() {
 
               <div className="pt-4 flex items-center gap-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#00521A] text-[#F6CE40] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#00521a] text-[#f6ce40] flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Rigorous Candidate Screening</h4>
-                    <p className="text-xs text-[#142118]/70">High-caliber graduate talent</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Rigorous Candidate Screening</h4>
+                    <p className="text-xs text-[#173421]/70">High-caliber graduate talent</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#F47E28] text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#f47e28] text-white flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Corporate Partner Network</h4>
-                    <p className="text-xs text-[#142118]/70">Vetted business environments</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Corporate Partner Network</h4>
+                    <p className="text-xs text-[#173421]/70">Vetted business environments</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#F2EBD9] p-8 sm:p-10 rounded-3xl border border-[#00521A]/10 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#C7ED9F]/30 rounded-bl-full pointer-events-none" />
-              <h3 className="font-serif text-2xl font-bold text-[#00521A] mb-4">
+            <div className="lg:col-span-5 bg-[#f7f2e7] p-8 sm:p-10 rounded-3xl border border-[#00521a]/10 shadow-lg relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#c7ed9f]/30 rounded-bl-full pointer-events-none" />
+              <h3 className="font-serif text-2xl font-bold text-[#00521a] mb-4">
                 Institutional Alliances
               </h3>
-              <p className="text-xs text-[#142118]/70 mb-6">
+              <p className="text-xs text-[#173421]/70 mb-6">
                 Our formal partners that make high-impact corporate placements possible:
               </p>
               <div className="space-y-4">
                 {partners.map((p, idx) => (
-                  <div key={idx} className="bg-white p-4 rounded-xl border border-[#00521A]/10 shadow-sm">
+                  <div key={idx} className="bg-white p-4 rounded-xl border border-[#00521a]/10 shadow-sm">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-serif font-bold text-base text-[#00521A]">{p.name}</h4>
-                      <span className="text-[10px] font-bold uppercase tracking-wider bg-[#F6CE40]/30 text-[#142118] px-2 py-0.5 rounded">
+                      <h4 className="font-serif font-bold text-base text-[#00521a]">{p.name}</h4>
+                      <span className="text-[10px] font-bold uppercase tracking-wider bg-[#f6ce40]/30 text-[#173421] px-2 py-0.5 rounded">
                         {p.role}
                       </span>
                     </div>
-                    <p className="text-xs text-[#142118]/80 mt-1.5">{p.description}</p>
+                    <p className="text-xs text-[#173421]/80 mt-1.5">{p.description}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#00521A]/10">
+              <div className="mt-8 pt-6 border-t border-[#00521a]/10">
                 <Link
                   href="/partner"
-                  className="inline-flex items-center gap-2 text-[#00521A] font-bold hover:text-[#F47E28] transition-colors text-sm"
+                  className="inline-flex items-center gap-2 text-[#00521a] font-bold hover:text-[#f47e28] transition-colors text-sm"
                 >
                   <span>Become a corporate placement partner</span>
                   <ArrowRight className="w-4 h-4" />
@@ -274,16 +249,16 @@ export default function VolunteerismAcademyPage() {
       </section>
 
       {/* ─── 4. PROGRAM FEATURES (6 Stages) ─── */}
-      <section id="features" className="w-full py-24 bg-white border-y border-[#00521A]/10">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section id="features" className="w-full py-24 bg-white border-y border-[#00521a]/10">
+        <div className="home-shell">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
               THE ACADEMY ROADMAP
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118]">
+            <h2 className="home-heading text-[#173421]">
               Key Features of the Program
             </h2>
-            <p className="text-[#142118]/75 text-base sm:text-lg">
+            <p className="text-[#173421]/75 text-base sm:text-lg">
               A comprehensive 6-stage lifecycle taking graduates from university halls to respected professionals in leading organizations.
             </p>
           </div>
@@ -294,31 +269,31 @@ export default function VolunteerismAcademyPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#FAF7F0] p-8 rounded-2xl border border-[#00521A]/10 hover:border-[#00521A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-[#faf7f0] p-8 rounded-2xl border border-[#00521a]/10 hover:border-[#00521a] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#00521A] text-[#F6CE40] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-xl bg-[#00521a] text-[#f6ce40] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#F47E28] bg-[#F47E28]/10 px-3 py-1 rounded-full uppercase">
+                      <span className="text-xs font-bold tracking-wider text-[#f47e28] bg-[#f47e28]/10 px-3 py-1 rounded-full uppercase">
                         {f.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-[#142118] mb-3 group-hover:text-[#00521A] transition-colors">
+                    <h3 className="font-serif text-xl font-bold text-[#173421] mb-3 group-hover:text-[#00521a] transition-colors">
                       {f.title}
                     </h3>
 
-                    <p className="text-sm text-[#142118]/80 leading-relaxed mb-6">
+                    <p className="text-sm text-[#173421]/80 leading-relaxed mb-6">
                       {f.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#00521A]/10 pt-4 space-y-2">
+                  <div className="border-t border-[#00521a]/10 pt-4 space-y-2">
                     {f.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#142118]/75">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521A] shrink-0 mt-0.5" />
+                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#173421]/75">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521a] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -331,40 +306,26 @@ export default function VolunteerismAcademyPage() {
       </section>
 
       {/* ─── 5. CALL TO ACTION ─── */}
-      <section className="w-full py-20 bg-[#00521A] text-white text-center relative overflow-hidden">
+      <section className="w-full py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
         <BotanicalGraphic
           variant="sprouts"
-          color="#F6CE40"
+          color="#f6ce40"
           opacity={0.08}
           className="-top-12 -right-12 w-64 h-64"
         />
         <div className="container max-w-4xl mx-auto px-4 sm:px-8 relative z-10 space-y-6">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#F6CE40]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6ce40]">
             BUILDING THE NEXT GENERATION OF EXECUTIVES
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#F2EBD9] leading-tight">
+          <h2 className="home-heading text-[#f7f2e7]">
             Apply to the Volunteerism Academy or Partner as an Employer
           </h2>
-          <p className="text-[#F2EBD9]/85 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-[#f7f2e7]/85 text-base sm:text-lg max-w-2xl mx-auto">
             Are you a motivated graduate looking to launch your career, or a corporation seeking pre-vetted, disciplined talent? Connect with us today.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
-            <Button
-              variant="faGold"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-xl hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/volunteer">Apply as a Graduate</Link>
-            </Button>
-            <Button
-              variant="faWhiteOutline"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/partner">Partner as Employer</Link>
-            </Button>
+            <Link href="/volunteer" className="home-button home-button-gold">Apply as a Graduate</Link>
+            <Link href="/partner" className="home-button home-button-light-outline">Partner as Employer</Link>
           </div>
         </div>
       </section>

@@ -29,28 +29,28 @@ export default async function DonatePage() {
   const receiptMailto = `mailto:${settings.officialEmail}?subject=${encodeURIComponent(`Donation Receipt Notification - ${settings.accountNumber}`)}`
 
   return (
-    <div className="bg-[#faf7f0] text-[#142118]">
+    <div className="home-page min-h-screen">
       <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
         <HeroFoliage />
         <div className="relative z-10 mx-auto max-w-5xl">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#c7ed9f]">Support our work</p>
-          <h1 className="max-w-3xl font-serif text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[1.08] tracking-tight">
-            Help young people build brighter futures.
+          <p className="home-label mb-4 text-[#c7ed9f]">Support our work</p>
+          <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-medium leading-[1.08] tracking-tight">
+            Help young people build <span className="text-[#f6ce40]">brighter futures.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
             Your support helps Caywood Brown Foundation deliver education, creative learning, and community programmes across the Niger Delta.
           </p>
-          <a href="#donate-now" className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#f47e28] px-7 py-4 text-sm font-semibold text-white hover:bg-[#df6817] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          <a href="#donate-now" className="home-button home-button-flame mt-9 inline-flex items-center gap-2">
             How to give <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-28">
-        <h2 className="max-w-2xl font-serif text-[clamp(2.5rem,4vw,4rem)] leading-tight text-[#00521a]">What your support makes possible</h2>
+      <section className="home-shell py-20 lg:py-28">
+        <h2 className="home-heading max-w-2xl text-[#173421]">What your support makes possible</h2>
         <div className="mt-12 grid gap-7 md:grid-cols-3">
           {programmes.map((programme) => (
-            <article key={programme.title} className="overflow-hidden rounded-[1.75rem] bg-white shadow-sm">
+            <article key={programme.title} className="overflow-hidden rounded-3xl bg-white shadow-sm">
               <div className="relative aspect-[4/3]">
                 <Image src={programme.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
               </div>
@@ -68,7 +68,7 @@ export default async function DonatePage() {
         <div className="mx-auto max-w-6xl space-y-12">
           <div>
             <span className="home-label text-[#00521a]">Official Donation Pathways</span>
-            <h2 className="font-serif text-[clamp(2.5rem,4.5vw,4.2rem)] leading-tight text-[#00521a] mt-2">
+            <h2 className="home-heading mt-2 text-[#173421]">
               Make a Direct Contribution
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#173421]/85">
@@ -116,14 +116,14 @@ export default async function DonatePage() {
               <div className="mt-8 pt-6 border-t border-[#00521a]/10 flex flex-wrap gap-4">
                 <a
                   href={receiptMailto}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#00521a] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#173421] transition-colors"
+                  className="home-button inline-flex items-center gap-2"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Notify Transfer</span>
                 </a>
                 <a
                   href={`tel:${phone.tel}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#00521a]/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#00521a] hover:bg-[#00521a] hover:text-white transition-colors"
+                  className="home-button home-button-outline inline-flex items-center gap-2"
                 >
                   <span>Helpline: {phone.display}</span>
                 </a>
@@ -163,14 +163,14 @@ export default async function DonatePage() {
               <div className="mt-8 pt-6 border-t border-[#00521a]/10 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#00521a] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#173421] transition-colors"
+                  className="home-button inline-flex items-center gap-2"
                 >
                   <span>Speak with Our Team</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/partner"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#00521a]/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#00521a] hover:bg-[#00521a] hover:text-white transition-colors"
+                  className="home-button home-button-outline inline-flex items-center gap-2"
                 >
                   <span>Corporate Partnership</span>
                 </Link>

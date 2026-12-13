@@ -44,14 +44,14 @@ export default async function ProgramsIndexPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/donate"
-              className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+              className="home-button home-button-gold inline-flex items-center gap-2"
             >
-              <Heart className="h-4 w-4 fill-[#db1c55] text-[#db1c55]" />
+              <Heart className="h-4 w-4 fill-[#db1c55] text-[#f47e28]" />
               <span>Sponsor a Trainee</span>
             </Link>
             <Link
               href="/volunteer"
-              className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/40 hover:bg-white/10"
+              className="home-button home-button-light-outline inline-flex items-center gap-2"
             >
               <Users className="h-4 w-4 text-[#c7ed9f]" />
               <span>Volunteer as Instructor</span>
@@ -163,14 +163,14 @@ export default async function ProgramsIndexPage() {
                 <div className="flex flex-wrap gap-3 pt-2">
                   <Link
                     href="/programs/google-training"
-                    className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40] text-xs uppercase tracking-wider font-bold py-3.5 px-7"
+                    className="home-button home-button-gold inline-flex items-center gap-2"
                   >
                     <span>Learn About Google Program</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/40 hover:bg-white/10 text-xs uppercase tracking-wider font-bold py-3.5 px-7"
+                    className="home-button home-button-light-outline inline-flex items-center gap-2"
                   >
                     <span>Apply for Next Cohort</span>
                   </Link>

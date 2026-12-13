@@ -33,7 +33,7 @@ export default async function TeamPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-16 space-y-4">
             <p className="home-label">Our Founder</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Meet our founder
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -113,7 +113,7 @@ export default async function TeamPage() {
             </Link>
             <Link
               href="/donate"
-              className="home-button-outline inline-flex items-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white"
+              className="home-button-outline inline-flex items-center gap-2 hover:bg-[#00521a] hover:text-white"
             >
               <span>Support Our Mission</span>
               <Heart className="h-4 w-4 text-[#00521a]" />

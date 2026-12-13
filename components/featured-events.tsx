@@ -7,7 +7,7 @@ import { ArrowUpRight, ArrowRight, Video, Play } from "lucide-react"
 
 const defaultOutreaches = [
   {
-    title: "EVENT RECAP | SSB Tax Breakfast Technical Session 🇳🇬",
+    title: "EVENT RECAP | SSB Tax Breakfast Technical Session",
     category: "Public Health Legislation & SSB Tax",
     date: "Sep 2026",
     location: "Onomo Allure Hotel, Abuja",

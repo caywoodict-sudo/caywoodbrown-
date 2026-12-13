@@ -1,11 +1,15 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isCoordinator } from './hooks'
+import { volunteerEmails } from '@/lib/email/hooks'
 
 export const Volunteers: CollectionConfig = {
   slug: 'volunteers',
   labels: {
     singular: 'Volunteer Application',
     plural: 'Volunteer Applications',
+  },
+  hooks: {
+    afterChange: [volunteerEmails],
   },
   admin: {
     useAsTitle: 'fullName',

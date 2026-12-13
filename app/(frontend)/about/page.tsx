@@ -68,7 +68,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <p className="home-label">Our Origins & Heritage</p>
 
-              <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421] leading-tight">
+              <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421] leading-tight">
                 How We Started: <br />
                 <span className="text-[#f47e28]">A Living Legacy of Service</span>
               </h2>
@@ -127,7 +127,7 @@ export default function AboutPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-16 space-y-4">
             <p className="home-label">Guiding Principles</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Mission & Core Values
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -309,7 +309,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <p className="home-label">Our Methodology</p>
 
-              <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421] leading-tight">
+              <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421] leading-tight">
                 Sustainable, community-centered transformation
               </h2>
 
@@ -412,7 +412,7 @@ export default function AboutPage() {
         <div className="home-shell">
           <div className="max-w-3xl mb-14 space-y-4">
             <p className="home-label">Accountability & Evidence</p>
-            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173421]">
+            <h2 className="home-heading text-3xl sm:text-4xl lg:text-5xl text-[#173421]">
               Impact Reports & Publications
             </h2>
             <p className="home-copy text-lg text-[#173421]/80">
@@ -473,7 +473,7 @@ export default function AboutPage() {
             </Link>
             <Link
               href="/team"
-              className="home-button-outline inline-flex items-center gap-2 border-[#00521a] text-[#00521a] hover:bg-[#00521a] hover:text-white"
+              className="home-button-outline inline-flex items-center gap-2 hover:bg-[#00521a] hover:text-white"
             >
               <span>Meet Our Leadership</span>
               <ArrowRight className="h-4 w-4" />

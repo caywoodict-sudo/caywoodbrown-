@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import HeroFoliage from "@/components/hero-foliage"
 import {
   Music,
   Disc,
@@ -109,100 +109,75 @@ export default function MusicTrainingPage() {
   ]
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF7F0] text-[#142118]">
-      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521A) ─── */}
-      <section className="relative w-full py-24 md:py-32 bg-[#00521A] text-white overflow-hidden">
-        <BotanicalGraphic
-          variant="leaves"
-          color="#C7ED9F"
-          opacity={0.08}
-          className="top-0 right-0 w-[550px] h-[550px]"
-        />
-        <BotanicalGraphic
-          variant="sprouts"
-          color="#F6CE40"
-          opacity={0.06}
-          className="-bottom-16 -left-16 w-80 h-80"
-        />
+    <div className="home-page min-h-screen">
+      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521a) ─── */}
+      <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
+        <HeroFoliage />
 
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+        <div className="relative z-10 mx-auto max-w-5xl">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#F6CE40] text-xs font-bold uppercase tracking-widest backdrop-blur-md">
-              <Music className="w-4 h-4 text-[#F6CE40]" />
+            <p className="home-label mb-4 inline-flex items-center gap-2 text-[#c7ed9f]">
+              <Music className="w-4 h-4 text-[#f6ce40]" />
               <span>Creative Arts &bull; Livelihood Program</span>
-            </div>
+            </p>
 
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#F2EBD9] leading-[1.08]">
+            <h1 className="max-w-3xl font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.08] tracking-tight text-white">
               Music Equipment <br />
-              <span className="text-[#F6CE40]">Training Program</span>
+              <span className="text-[#f6ce40]">Training Program</span>
             </h1>
 
-            <p className="text-[#F2EBD9]/90 text-lg sm:text-xl leading-relaxed">
+            <p className="max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
               We recognize music as both a form of expression and a viable career path. Hands-on instruction in playing musical instruments — specifically the <strong>drums</strong> and <strong>keyboard</strong> — designed to build technical skill, spark creativity, and unlock income-generating opportunities.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button
-                variant="faFlame"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-lg hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="#syllabus">View Instruments Taught</Link>
-              </Button>
-              <Button
-                variant="faWhiteOutline"
-                size="lg"
-                className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-                asChild
-              >
-                <Link href="/volunteer">Volunteer as Musician</Link>
-              </Button>
+              <Link href="#syllabus" className="home-button home-button-flame">View Instruments Taught</Link>
+              <Link href="/volunteer" className="home-button home-button-light-outline">Volunteer as Musician</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. KEY STATS BANNER ─── */}
-      <section className="w-full bg-[#142118] text-white py-12 border-b border-[#C7ED9F]/20">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full bg-[#12291b] text-white py-12 border-b border-[#c7ed9f]/20">
+        <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">200+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Instrumentalists Trained</div>
-              <p className="text-xs text-[#F2EBD9]/70">Drummers & keyboard players</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">200+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Instrumentalists Trained</div>
+              <p className="text-xs text-[#f7f2e7]/70">Drummers & keyboard players</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">2 Instruments</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Core Focus</div>
-              <p className="text-xs text-[#F2EBD9]/70">Drums & Keyboard mastery</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">2 Instruments</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Core Focus</div>
+              <p className="text-xs text-[#f7f2e7]/70">Drums & Keyboard mastery</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">100%</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Practical Studio Hours</div>
-              <p className="text-xs text-[#F2EBD9]/70">Real instrument lab rehearsals</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">100%</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Practical Studio Hours</div>
+              <p className="text-xs text-[#f7f2e7]/70">Real instrument lab rehearsals</p>
             </div>
             <div className="space-y-1">
-              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#F6CE40]">70%+</div>
-              <div className="text-xs uppercase tracking-widest text-[#C7ED9F] font-bold">Session & Band Roles</div>
-              <p className="text-xs text-[#F2EBD9]/70">Church, band & commercial work</p>
+              <div className="font-serif text-4xl sm:text-5xl font-extrabold text-[#f6ce40]">70%+</div>
+              <div className="text-xs uppercase tracking-widest text-[#c7ed9f] font-bold">Session & Band Roles</div>
+              <p className="text-xs text-[#f7f2e7]/70">Church, band & commercial work</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 3. ABOUT THE PROGRAM (Authentic DB text) ─── */}
-      <section className="w-full py-20 bg-[#FAF7F0]">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section className="w-full py-20 bg-[#faf7f0]">
+        <div className="home-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
                 PROGRAM OVERVIEW
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118] leading-tight">
+              <h2 className="home-heading text-[#173421]">
                 About Our Music Equipment Training Program
               </h2>
-              <div className="space-y-4 text-base sm:text-lg text-[#142118]/80 leading-relaxed">
+              <div className="space-y-4 text-base sm:text-lg text-[#173421]/80 leading-relaxed">
                 <p>
                   We recognize music as both a form of expression and a viable career path. Through our <strong>Music Equipment Training Program</strong>, participants receive hands-on instruction in playing musical instruments — specifically the <strong>drums</strong> and <strong>keyboard</strong>. This program is designed not only to build technical skill but also to spark creativity and open up income-generating opportunities.
                 </p>
@@ -213,58 +188,58 @@ export default function MusicTrainingPage() {
 
               <div className="pt-4 flex items-center gap-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#00521A] text-[#F6CE40] flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#00521a] text-[#f6ce40] flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Acoustic & Digital Kits</h4>
-                    <p className="text-xs text-[#142118]/70">Fully equipped rehearsal labs</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Acoustic & Digital Kits</h4>
+                    <p className="text-xs text-[#173421]/70">Fully equipped rehearsal labs</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#F47E28] text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-full bg-[#f47e28] text-white flex items-center justify-center font-bold">
                     ✓
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#142118]">Live Ensemble Experience</h4>
-                    <p className="text-xs text-[#142118]/70">Real band stage showcases</p>
+                    <h4 className="font-bold text-sm text-[#173421]">Live Ensemble Experience</h4>
+                    <p className="text-xs text-[#173421]/70">Real band stage showcases</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#F2EBD9] p-8 sm:p-10 rounded-3xl border border-[#00521A]/10 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#F6CE40]/20 rounded-bl-full pointer-events-none" />
-              <h3 className="font-serif text-2xl font-bold text-[#00521A] mb-4">
+            <div className="lg:col-span-5 bg-[#f7f2e7] p-8 sm:p-10 rounded-3xl border border-[#00521a]/10 shadow-lg relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#f6ce40]/20 rounded-bl-full pointer-events-none" />
+              <h3 className="font-serif text-2xl font-bold text-[#00521a] mb-4">
                 Career Pathways in Music
               </h3>
-              <ul className="space-y-3.5 text-sm text-[#142118]/85">
+              <ul className="space-y-3.5 text-sm text-[#173421]/85">
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Church music director and primary service instrumentalist</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Paid session drummer or keyboardist for live concert bands</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Private music tutor for schools and beginners</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Studio recording instrumentalist and song arranger</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#00521A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                   <span>Event sound engineer and stage production technician</span>
                 </li>
               </ul>
 
-              <div className="mt-8 pt-6 border-t border-[#00521A]/10">
+              <div className="mt-8 pt-6 border-t border-[#00521a]/10">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#00521A] font-bold hover:text-[#F47E28] transition-colors text-sm"
+                  className="inline-flex items-center gap-2 text-[#00521a] font-bold hover:text-[#f47e28] transition-colors text-sm"
                 >
                   <span>Apply for next music cohort audition</span>
                   <ArrowRight className="w-4 h-4" />
@@ -276,16 +251,16 @@ export default function MusicTrainingPage() {
       </section>
 
       {/* ─── 4. CORE MODULES (Syllabus) ─── */}
-      <section id="syllabus" className="w-full py-24 bg-white border-y border-[#00521A]/10">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-8">
+      <section id="syllabus" className="w-full py-24 bg-white border-y border-[#00521a]/10">
+        <div className="home-shell">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521A] bg-[#C7ED9F]/60 px-4 py-1.5 rounded-full inline-block">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] bg-[#c7ed9f]/60 px-4 py-1.5 rounded-full inline-block">
               CURRICULUM BREAKDOWN
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#142118]">
+            <h2 className="home-heading text-[#173421]">
               Core Components Taught
             </h2>
-            <p className="text-[#142118]/75 text-base sm:text-lg">
+            <p className="text-[#173421]/75 text-base sm:text-lg">
               A comprehensive curriculum designed to take aspiring musicians from fundamental rudiments to high-level stage confidence.
             </p>
           </div>
@@ -296,31 +271,31 @@ export default function MusicTrainingPage() {
               return (
                 <div
                   key={m.id}
-                  className="bg-[#FAF7F0] p-8 rounded-2xl border border-[#00521A]/10 hover:border-[#00521A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                  className="bg-[#faf7f0] p-8 rounded-2xl border border-[#00521a]/10 hover:border-[#00521a] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-[#00521A] text-[#F6CE40] flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-xl bg-[#00521a] text-[#f6ce40] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#F47E28] bg-[#F47E28]/10 px-3 py-1 rounded-full uppercase">
+                      <span className="text-xs font-bold tracking-wider text-[#f47e28] bg-[#f47e28]/10 px-3 py-1 rounded-full uppercase">
                         {m.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-[#142118] mb-3 group-hover:text-[#00521A] transition-colors">
+                    <h3 className="font-serif text-xl font-bold text-[#173421] mb-3 group-hover:text-[#00521a] transition-colors">
                       {m.title}
                     </h3>
 
-                    <p className="text-sm text-[#142118]/80 leading-relaxed mb-6">
+                    <p className="text-sm text-[#173421]/80 leading-relaxed mb-6">
                       {m.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#00521A]/10 pt-4 space-y-2">
+                  <div className="border-t border-[#00521a]/10 pt-4 space-y-2">
                     {m.points.map((pt, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#142118]/75">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521A] shrink-0 mt-0.5" />
+                      <div key={pIdx} className="flex items-start gap-2 text-xs text-[#173421]/75">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#00521a] shrink-0 mt-0.5" />
                         <span>{pt}</span>
                       </div>
                     ))}
@@ -333,40 +308,26 @@ export default function MusicTrainingPage() {
       </section>
 
       {/* ─── 5. CALL TO ACTION PRE-FOOTER ─── */}
-      <section className="w-full py-20 bg-[#00521A] text-white text-center relative overflow-hidden">
+      <section className="w-full py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
         <BotanicalGraphic
           variant="sprouts"
-          color="#F6CE40"
+          color="#f6ce40"
           opacity={0.08}
           className="-top-12 -right-12 w-64 h-64"
         />
         <div className="container max-w-4xl mx-auto px-4 sm:px-8 relative z-10 space-y-6">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#F6CE40]">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6ce40]">
             UNLOCK YOUR CREATIVE CALLING
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#F2EBD9] leading-tight">
+          <h2 className="home-heading text-[#f7f2e7]">
             Sponsor an Instrument or Register for Music Training
           </h2>
-          <p className="text-[#F2EBD9]/85 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-[#f7f2e7]/85 text-base sm:text-lg max-w-2xl mx-auto">
             You can donate a drum kit or electronic keyboard, volunteer to teach music theory, or join our upcoming class of musical talents.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-4">
-            <Button
-              variant="faGold"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto shadow-xl hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/contact">Register for Audition</Link>
-            </Button>
-            <Button
-              variant="faWhiteOutline"
-              size="lg"
-              className="text-xs font-bold uppercase tracking-wider px-9 py-6 h-auto hover:scale-105 transition-transform"
-              asChild
-            >
-              <Link href="/donate">Donate Musical Equipment</Link>
-            </Button>
+            <Link href="/contact" className="home-button home-button-gold">Register for Audition</Link>
+            <Link href="/donate" className="home-button home-button-light-outline">Donate Musical Equipment</Link>
           </div>
         </div>
       </section>

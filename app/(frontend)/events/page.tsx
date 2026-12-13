@@ -27,7 +27,7 @@ interface FoundationEvent {
 const verifiedEvents: FoundationEvent[] = [
   {
     id: "national-convergence-health-financing-reform",
-    title: "National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) & SSB (SB.713) 🇳🇬",
+    title: "National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) & SSB (SB.713)",
     subtitle: "Strengthening Sustainable Domestic Health Financing for Universal Health Coverage: Leveraging the SSB Tax and the BHCPF",
     category: "Public Health Policy & Advocacy",
     date: "17th September 2026",
@@ -56,7 +56,7 @@ const verifiedEvents: FoundationEvent[] = [
   },
   {
     id: "ssb-tax-breakfast-technical-session",
-    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION 🇳🇬",
+    title: "SSB Tax Breakfast: Technical Session Recap",
     subtitle: "Sugar-Sweetened Beverages Legislation, Domestic Health Financing & NCD Prevention",
     category: "Public Health Policy & Advocacy",
     date: "September 2026",
@@ -227,14 +227,14 @@ export default function EventsPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="#impa-spotlight"
-              className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+              className="home-button home-button-gold inline-flex items-center gap-2"
             >
               <span>Explore IMPA Campaign</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/volunteer"
-              className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/40 hover:bg-white/10"
+              className="home-button home-button-light-outline inline-flex items-center gap-2"
             >
               <Users className="h-4 w-4 text-[#c7ed9f]" />
               <span>Sign Up as Event Volunteer</span>
@@ -244,9 +244,9 @@ export default function EventsPage() {
       </section>
 
       {/* ─── 2. SPOTLIGHT: WORLD IMMUNIZATION DAY / IMPA ─── */}
-      <section id="impa-spotlight" className="py-20 lg:py-24 bg-[#0d2318] text-[#faf7f0] border-b border-[#00521a]/40">
+      <section id="impa-spotlight" className="py-20 lg:py-24 bg-[#12291b] text-[#faf7f0] border-b border-[#00521a]/40">
         <div className="home-shell">
-          <div className="rounded-3xl border border-[#c7ed9f]/30 bg-[#122b1c] p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
+          <div className="rounded-3xl border border-[#c7ed9f]/30 bg-[#12291b] p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Official Poster & Field Action */}
@@ -348,14 +348,14 @@ export default function EventsPage() {
                     <>
                       <Link
                         href="/events/national-convergence-health-financing-reform"
-                        className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+                        className="home-button home-button-gold inline-flex items-center gap-2"
                       >
                         <Video className="w-4 h-4" />
                         <span>Watch NTA Broadcast &amp; 50 Photos</span>
                       </Link>
                       <Link
                         href="/partner"
-                        className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/30 hover:bg-white/10"
+                        className="home-button home-button-light-outline inline-flex items-center gap-2"
                       >
                         <ShieldCheck className="w-4 h-4 text-[#c7ed9f]" />
                         <span>Partner with Policy Desk</span>
@@ -365,14 +365,14 @@ export default function EventsPage() {
                     <>
                       <Link
                         href="/events/ssb-tax-breakfast-technical-session"
-                        className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+                        className="home-button home-button-gold inline-flex items-center gap-2"
                       >
                         <ArrowRight className="w-4 h-4" />
                         <span>Read Event Recap &amp; 43 Photos</span>
                       </Link>
                       <Link
                         href="/partner"
-                        className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/30 hover:bg-white/10"
+                        className="home-button home-button-light-outline inline-flex items-center gap-2"
                       >
                         <ShieldCheck className="w-4 h-4 text-[#c7ed9f]" />
                         <span>Partner with Us</span>
@@ -382,14 +382,14 @@ export default function EventsPage() {
                     <>
                       <Link
                         href="/volunteer"
-                        className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+                        className="home-button home-button-gold inline-flex items-center gap-2"
                       >
                         <Users className="w-4 h-4" />
                         <span>Volunteer for IMPA</span>
                       </Link>
                       <Link
                         href="/donate"
-                        className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/30 hover:bg-white/10"
+                        className="home-button home-button-light-outline inline-flex items-center gap-2"
                       >
                         <Heart className="w-4 h-4 text-[#f6ce40]" />
                         <span>Sponsor Vaccines</span>
@@ -476,7 +476,7 @@ export default function EventsPage() {
                     </h3>
 
                     {evt.subtitle && (
-                      <p className="text-xs text-[#d97706] font-semibold">
+                      <p className="text-xs text-[#996c00] font-semibold">
                         {evt.subtitle}
                       </p>
                     )}
@@ -562,14 +562,14 @@ export default function EventsPage() {
           <div className="pt-4 flex flex-wrap justify-center gap-4">
             <Link
               href="/partner"
-              className="home-button inline-flex items-center gap-2 bg-[#f6ce40] text-[#142118] hover:bg-[#e5bf32] border-[#f6ce40]"
+              className="home-button home-button-gold inline-flex items-center gap-2"
             >
               <span>Partner On Our Next Outreach</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={`tel:${phone.tel}`}
-              className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/40 hover:bg-white/10"
+              className="home-button home-button-light-outline inline-flex items-center gap-2"
             >
               <Phone className="h-4 w-4 text-[#c7ed9f]" />
               <span>Inquiries: {phone.display}</span>

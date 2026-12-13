@@ -1,6 +1,7 @@
 import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { resendAdapter } from '@payloadcms/email-resend'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
@@ -70,6 +71,17 @@ export default buildConfig({
     SiteSettings,
   ],
   editor: lexicalEditor(),
+  // Resend sends real email once RESEND_API_KEY is set; without it Payload logs
+  // emails to the console (local development).
+  ...(process.env.RESEND_API_KEY
+    ? {
+        email: resendAdapter({
+          apiKey: process.env.RESEND_API_KEY,
+          defaultFromAddress: process.env.EMAIL_FROM_ADDRESS || 'hello@caywoodbrownfoundation.org',
+          defaultFromName: process.env.EMAIL_FROM_NAME || 'Caywood Brown Foundation',
+        }),
+      }
+    : {}),
   secret: payloadSecret || 'local-development-only-secret',
   sharp,
   typescript: {

@@ -103,7 +103,7 @@ export default function NationalConvergencePage() {
           </div>
 
           <h1 className="font-serif text-[clamp(2.1rem,4.2vw,4.2rem)] font-medium leading-[1.14] text-[#faf7f0] max-w-4xl">
-            National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) &amp; SSB (SB.713) <span className="inline-block">🇳🇬</span>
+            National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) &amp; SSB (SB.713)
           </h1>
 
           <p className="mt-5 text-base sm:text-xl text-[#f6ce40] font-semibold max-w-3xl leading-relaxed">
@@ -486,7 +486,7 @@ export default function NationalConvergencePage() {
       </section>
 
       {/* ─── 5. INTERACTIVE 50-PHOTO GALLERY ─── */}
-      <section className="py-16 bg-[#f3ede0]/70 border-t border-[#00521a]/10">
+      <section className="py-16 bg-[#f2ebd9]/70 border-t border-[#00521a]/10">
         <div className="home-shell max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] block mb-2">
