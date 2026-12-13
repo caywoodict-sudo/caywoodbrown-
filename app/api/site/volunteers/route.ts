@@ -5,6 +5,18 @@ import { requireStaff } from '@/lib/staff-auth'
 
 export const dynamic = 'force-dynamic'
 
+// The form's labels differ from the stored option values; unknown values would
+// make the database reject the whole application, so map them here.
+const QUALIFICATIONS: Record<string, 'SSCE' | 'OND' | 'HND' | 'BSc' | 'MSc' | 'PhD' | 'Vocational' | 'Other'> = {
+  'secondary school': 'SSCE', ssce: 'SSCE', diploma: 'OND', ond: 'OND', hnd: 'HND',
+  "bachelor's degree": 'BSc', bsc: 'BSc', "master's degree": 'MSc', msc: 'MSc', phd: 'PhD',
+  vocational: 'Vocational', other: 'Other',
+}
+const pick = <const T extends string>(value: unknown, allowed: readonly T[], fallback: T): T => {
+  const v = String(value ?? '').trim().toLowerCase()
+  return allowed.find((a) => a.toLowerCase() === v) ?? fallback
+}
+
 function unauthorized() {
   return NextResponse.json(
     { success: false, error: 'Sign in at /admin with an administrator or coordinator account to view volunteer records.' },
@@ -101,7 +113,7 @@ export async function POST(req: Request) {
             phone,
             passportPhoto: uploadedPassportUrl,
             dateOfBirth: dateOfBirth || '',
-            gender: gender || 'unspecified',
+            gender: pick(gender, ['male', 'female', 'unspecified'], 'unspecified'),
             nationality: nationality || 'Nigerian',
             stateOfOrigin: stateOfOrigin || '',
             lga: lga || '',
@@ -116,13 +128,13 @@ export async function POST(req: Request) {
             emergencyPhone: emergencyPhone || '',
             emergencyAddress: emergencyAddress || '',
             availableDays: availableDays || [],
-            preferredTime: preferredTime || 'morning',
+            preferredTime: pick(preferredTime, ['morning', 'afternoon', 'fullday', 'flexible'], 'flexible'),
             areasOfInterest: areasOfInterest || [],
             otherAreaOfInterest: otherAreaOfInterest || '',
-            highestQualification: highestQualification || 'secondary',
+            highestQualification: QUALIFICATIONS[String(highestQualification ?? '').trim().toLowerCase()] ?? 'Other',
             courseOfStudy: courseOfStudy || '',
             institution: institution || '',
-            hasVolunteerExperience: hasVolunteerExperience || 'no',
+            hasVolunteerExperience: pick(hasVolunteerExperience, ['yes', 'no'], 'no'),
             previousOrganization: previousOrganization || '',
             previousRole: previousRole || '',
             previousDuration: previousDuration || '',
@@ -132,7 +144,7 @@ export async function POST(req: Request) {
             hopeToGain: hopeToGain || '',
             specialSkills: specialSkills || '',
             knowledgeBrought: knowledgeBrought || '',
-            hasMedicalCondition: hasMedicalCondition || 'no',
+            hasMedicalCondition: pick(hasMedicalCondition, ['yes', 'no'], 'no'),
             medicalDetails: medicalDetails || '',
             refereeName: refereeName || '',
             refereeRelationship: refereeRelationship || '',
@@ -148,7 +160,14 @@ export async function POST(req: Request) {
         savedInPayload = true
       }
     } catch (payloadErr) {
-      console.warn('Payload CMS volunteer save error (will fallback to JSON memory/log):', payloadErr)
+      console.error('Volunteer application could not be saved:', payloadErr)
+    }
+    if (!savedInPayload) {
+      // Never tell an applicant they're registered when nothing was stored.
+      return NextResponse.json(
+        { success: false, error: 'We could not save your application just now. Please try again in a few minutes, or email us if it keeps happening.' },
+        { status: 503 }
+      )
     }
 
     // Also notify/record submission details
