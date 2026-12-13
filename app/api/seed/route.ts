@@ -2,11 +2,19 @@ import { NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
-  return handleSeed()
+// Seeding writes to the database, so it only runs when SEED_SECRET is set and the
+// request sends it as "Authorization: Bearer <SEED_SECRET>". POST only, so a link
+// or crawler can never trigger it.
+function isAuthorized(req: Request): boolean {
+  const secret = process.env.SEED_SECRET
+  if (!secret || secret.length < 16) return false
+  return req.headers.get('authorization') === `Bearer ${secret}`
 }
 
-export async function POST() {
+export async function POST(req: Request) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ success: false, error: 'Not found' }, { status: 404 })
+  }
   return handleSeed()
 }
 
@@ -27,20 +35,27 @@ async function handleSeed() {
       limit: 1,
     })
 
-    if (existingUsers.totalDocs === 0) {
+    const adminEmail = process.env.SEED_ADMIN_EMAIL
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD
+
+    if (existingUsers.totalDocs === 0 && (!adminEmail || !adminPassword || adminPassword.length < 12)) {
+      results.adminUser = {
+        created: false,
+        message: 'No users exist. Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12+ characters) to create the first admin, or create one at /admin.',
+      }
+    } else if (existingUsers.totalDocs === 0) {
       const adminUser = await payload.create({
         collection: 'users',
         data: {
           name: 'Foundation Administrator',
-          email: 'caywoodbrowndocs@gmail.com',
-          password: 'CaywoodBrown2006!',
+          email: adminEmail as string,
+          password: adminPassword as string,
           role: 'admin',
         },
       })
       results.adminUser = {
         created: true,
         email: adminUser.email,
-        note: 'Default password set to: CaywoodBrown2006! (Please change after first login)',
       }
     } else {
       results.adminUser = {

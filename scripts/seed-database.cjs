@@ -2,8 +2,17 @@
 const crypto = require('crypto');
 const { Pool } = require(path.resolve(__dirname, '../node_modules/.pnpm/pg@8.20.0/node_modules/pg'));
 
+const connectionString = process.env.DATABASE_URI || process.env.DATABASE_URL;
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'caywoodbrowndocs@gmail.com';
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
+
+if (!connectionString) {
+  console.error('DATABASE_URI (or DATABASE_URL) must be set to run the seed script.');
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: 'postgresql://neondb_owner:npg_ZHkfXNM4jys2@ep-mute-math-b4n1z651-pooler.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require',
+  connectionString,
   ssl: { rejectUnauthorized: false }
 });
 
@@ -20,16 +29,18 @@ async function seed() {
   try {
     // 1. ADMIN USER
     console.log('1. Checking Admin User...');
-    const userCheck = await pool.query("SELECT id, email FROM users WHERE email = 'caywoodbrowndocs@gmail.com'");
+    const userCheck = await pool.query('SELECT id, email FROM users WHERE email = $1', [ADMIN_EMAIL]);
     if (userCheck.rows.length === 0) {
-      const { salt, hash } = hashPassword('CaywoodBrown2006!');
+      if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) {
+        throw new Error('SEED_ADMIN_PASSWORD must be set (at least 12 characters) to create the admin user.');
+      }
+      const { salt, hash } = hashPassword(ADMIN_PASSWORD);
       const userRes = await pool.query(`
         INSERT INTO users (name, role, email, salt, hash, created_at, updated_at)
         VALUES ($1, $2, $3, $4, $5, $6, $7)
         RETURNING id, email
-      `, ['Foundation Administrator', 'admin', 'caywoodbrowndocs@gmail.com', salt, hash, now, now]);
-      console.log(`-> Created Admin User: ${userRes.rows[0].email} (ID: ${userRes.rows[0].id})`);
-      console.log('   Password: CaywoodBrown2006!\n');
+      `, ['Foundation Administrator', 'admin', ADMIN_EMAIL, salt, hash, now, now]);
+      console.log(`-> Created Admin User: ${userRes.rows[0].email} (ID: ${userRes.rows[0].id})\n`);
     } else {
       console.log(`-> Admin User already exists: ${userCheck.rows[0].email} (ID: ${userCheck.rows[0].id})\n`);
     }

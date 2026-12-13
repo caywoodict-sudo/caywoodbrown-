@@ -1,75 +1,31 @@
-"use client"
-
 import React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Heart, Users, Laptop, Music, LifeBuoy, GraduationCap, HeartPulse, Sparkles, CheckCircle2, ChevronRight } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { getPrograms } from "@/lib/cms"
 
-const programmes = [
-  {
-    id: "computer-appreciation",
-    title: "Computer Appreciation & Office Productivity",
-    pillar: "Digital Inclusion",
-    description: "Free, beginner-friendly training equipping young people with computing fundamentals, typing dexterity, Microsoft Office competency, and internet research skills.",
-    image: "/images/programs/computer-lab.jpg",
-    href: "/programs/computer-appreciation",
-    highlights: ["12-Week Practical Lab Cohorts", "100% Tuition-Free Workstations", "Office Software Certification"],
-    icon: Laptop,
-  },
-  {
-    id: "music-training",
-    title: "Creative Arts, Drumming & Music Training",
-    pillar: "Creative Expression",
-    description: "Hands-on studio music training nurturing young talent in drum kit mastery, keyboard chord progressions, vocal control, and digital audio mixing.",
-    image: "/images/hero/website-banner.png",
-    href: "/programs/music-training",
-    highlights: ["Live Performance Skills", "Digital Audio Workstation Intro", "Mentorship with Musicians"],
-    icon: Music,
-  },
-  {
-    id: "youth-rehabilitation",
-    title: "Youth Rehabilitation & Social Reintegration",
-    pillar: "Dignity & Recovery",
-    description: "Comprehensive recovery support for youth battling substance abuse, offering confidential cognitive behavioral counseling, peer therapy, and family reconciliation.",
-    image: "/images/community/field-visit-2.jpg",
-    href: "/programs/youth-rehabilitation",
-    highlights: ["Clinical Psychosocial Therapy", "Relapse Prevention Support", "Dignified Community Reintegration"],
-    icon: LifeBuoy,
-  },
-  {
-    id: "volunteerism-academy",
-    title: "Volunteerism Academy & Corporate Internships",
-    pillar: "Workforce Readiness",
-    description: "Structured career development pairing university graduates with 6-month corporate internships across leading industrial partners including NLNG and PHCCIMA.",
-    image: "/images/programs/volunteer-academy.jpg",
-    href: "/programs/volunteerism-academy",
-    highlights: ["6-Month Paid Corporate Placements", "ATS Resume & Interview Coaching", "80%+ Direct Employment Transition"],
-    icon: GraduationCap,
-  },
-  {
-    id: "youth-health-awareness",
-    title: "Youth Health, Wellness & Routine Immunization",
-    pillar: "Public Health",
-    description: "School-based wellness assemblies, menstrual hygiene advocacy, and community road shows promoting childhood immunization under our IMPA initiative.",
-    image: "/images/gallery/workshop-2.jpg",
-    href: "/programs/youth-health-awareness",
-    highlights: ["Routine Vaccine Awareness", "Menstrual Hygiene Kit Distributions", "School Health Club Mentorship"],
-    icon: HeartPulse,
-  },
-  {
-    id: "girl-child-advocacy",
-    title: "Girl Child Advocacy, STEM & Mentorship",
-    pillar: "Gender Equity",
-    description: "Empowering young girls through educational retention scholarships, leadership development, STEM mentorship, and advocacy for the Child Rights Act.",
-    image: "/images/hero/cbf-banner-2.png",
-    href: "/programs/girl-child-advocacy",
-    highlights: ["Full School Retention Scholarships", "Assertive Leadership Labs", "Protection Against Early Marriage"],
-    icon: Sparkles,
-  },
-]
+// Card icon per thematic pillar; programmes added in the CMS get one by their pillar.
+const PILLAR_ICONS: Record<string, LucideIcon> = {
+  "digital-economy": Laptop,
+  education: GraduationCap,
+  music: Music,
+  rehabilitation: LifeBuoy,
+  volunteerism: GraduationCap,
+  health: HeartPulse,
+  healthcare: HeartPulse,
+  advocacy: Sparkles,
+  "smes-economic": Users,
+}
 
-export default function ProgramsIndexPage() {
+export const metadata = {
+  title: "Our Programmes",
+  description: "Tuition-free programmes in digital skills, music, youth rehabilitation, health and girl child advocacy across the Niger Delta.",
+}
+
+export default async function ProgramsIndexPage() {
+  const programmes = await getPrograms()
   return (
     <div className="home-page min-h-screen">
       {/* ─── 1. HERO CANOPY ─── */}
@@ -110,7 +66,7 @@ export default function ProgramsIndexPage() {
           <div className="section-heading-row">
             <div>
               <p className="home-label text-[#00521a] mb-2">Core Initiatives</p>
-              <h2 className="home-heading">Our Six Thematic Programmes</h2>
+              <h2 className="home-heading">Our Thematic Programmes</h2>
             </div>
             <p className="text-sm text-[#173421]/70 max-w-sm hidden md:block">
               Every programme is tuition-free for selected candidates, funded by generous donors, partners, and community allies.
@@ -119,10 +75,10 @@ export default function ProgramsIndexPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
             {programmes.map((prog, idx) => {
-              const Icon = prog.icon
+              const Icon = PILLAR_ICONS[prog.thematicPillar] ?? Sparkles
               return (
                 <article
-                  key={prog.id}
+                  key={prog.slug}
                   className="group flex flex-col justify-between bg-white rounded-3xl overflow-hidden border border-[#00521a]/15 shadow-sm hover:shadow-xl hover:border-[#00521a]/35 transition-all duration-300"
                 >
                   <div>
@@ -135,7 +91,7 @@ export default function ProgramsIndexPage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-4 left-4 bg-[#00521a] text-[#faf7f0] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
-                        {prog.pillar}
+                        {prog.pillarLabel}
                       </div>
                       <div className="absolute bottom-3 right-3 bg-white/95 text-[#00521a] p-2 rounded-xl shadow-md">
                         <Icon className="w-4 h-4" />
@@ -145,13 +101,13 @@ export default function ProgramsIndexPage() {
                     {/* Content */}
                     <div className="p-6 sm:p-7 space-y-3">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#00521a]/70">
-                        Pillar 0{idx + 1}
+                        Pillar {String(idx + 1).padStart(2, "0")}
                       </span>
                       <h3 className="font-serif text-2xl font-medium text-[#173421] group-hover:text-[#00521a] transition-colors leading-snug">
                         {prog.title}
                       </h3>
                       <p className="text-sm text-[#173421]/80 leading-relaxed">
-                        {prog.description}
+                        {prog.summary}
                       </p>
 
                       {/* Highlights */}
@@ -169,7 +125,7 @@ export default function ProgramsIndexPage() {
                   {/* Card Link */}
                   <div className="p-6 sm:p-7 pt-0 border-t border-transparent">
                     <Link
-                      href={prog.href}
+                      href={`/programs/${prog.slug}`}
                       className="home-button w-full inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider py-3"
                     >
                       <span>Explore Programme</span>

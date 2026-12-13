@@ -5,8 +5,12 @@ import Link from "next/link"
 import Image from "next/image"
 import { X, ArrowRight, ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useSiteSettings } from "@/components/site-settings-provider"
+import { formatNigerianPhone } from "@/lib/site-settings"
 
 export default function Header() {
+  const settings = useSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [hasScrolled, setHasScrolled] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -241,7 +245,7 @@ export default function Header() {
                 </div>
                 <div className="hidden sm:flex flex-col text-left">
                   <span className="font-serif text-sm font-bold text-[#faf7f0]">Caywood Brown Foundation</span>
-                  <span className="text-[10px] uppercase tracking-widest text-[#c7ed9f]">Est. 2006 · RC: 0022482</span>
+                  <span className="text-[10px] uppercase tracking-widest text-[#c7ed9f]">Est. 2006 · {settings.cacRegistration}</span>
                 </div>
               </Link>
 
@@ -297,12 +301,12 @@ export default function Header() {
                 <div className="flex flex-wrap items-center gap-6">
                   <span>Port Harcourt (HQ) &amp; Abuja</span>
                   <span>•</span>
-                  <a href="tel:+2348038817059" className="hover:text-white underline-offset-4 hover:underline">
-                    (+234) 803 881 7059
+                  <a href={`tel:${phone.tel}`} className="hover:text-white underline-offset-4 hover:underline">
+                    {phone.display}
                   </a>
                   <span>•</span>
-                  <a href="mailto:caywoodbrowndocs@gmail.com" className="inline-flex items-center gap-1.5 hover:text-white underline-offset-4 hover:underline">
-                    <span>caywoodbrowndocs@gmail.com</span>
+                  <a href={`mailto:${settings.officialEmail}`} className="inline-flex items-center gap-1.5 hover:text-white underline-offset-4 hover:underline">
+                    <span>{settings.officialEmail}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -319,8 +323,8 @@ export default function Header() {
 
             {/* Bottom Bar */}
             <div className="border-t border-white/10 px-6 sm:px-12 py-4 text-xs text-[#faf7f0]/60 flex flex-col sm:flex-row items-center justify-between gap-2">
-              <p>© 2026 Caywood Brown Foundation. All rights reserved.</p>
-              <p>Registered Non-Profit · RC: 0022482</p>
+              <p>© {new Date().getFullYear()} {settings.foundationName}. All rights reserved.</p>
+              <p>Registered Non-Profit · {settings.cacRegistration}</p>
             </div>
           </motion.div>
         )}

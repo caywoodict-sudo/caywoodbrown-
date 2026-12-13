@@ -250,7 +250,7 @@ export default function VolunteerApplicationPage() {
         applicantSignature: signature || fullName,
       }
 
-      const res = await fetch("/api/volunteers", {
+      const res = await fetch("/api/site/volunteers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

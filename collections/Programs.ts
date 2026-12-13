@@ -1,4 +1,7 @@
 import type { CollectionConfig } from 'payload'
+import { CMS_TAGS, revalidateHook } from '@/lib/revalidate'
+import { formatSlug, isAdmin, isContentEditor, publishedOrStaff } from './hooks'
+import { previewUrl } from './preview'
 
 export const Programs: CollectionConfig = {
   slug: 'programs',
@@ -8,14 +11,25 @@ export const Programs: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    group: 'Programs & Events',
-    defaultColumns: ['title', 'thematicPillar', 'status', 'partner', 'updatedAt'],
+    group: 'Website Content',
+    defaultColumns: ['title', 'pillarLabel', 'status', '_status', 'sortOrder', 'updatedAt'],
+    description: 'Programmes listed on /programs. Each programme also gets its own page at /programs/<slug>.',
+    livePreview: { url: ({ data }) => previewUrl(`/programs/${data?.slug ?? ''}`) },
+    preview: (doc) => previewUrl(`/programs/${doc?.slug ?? ''}`),
+  },
+  versions: {
+    drafts: { autosave: { interval: 1500 } },
+    maxPerDoc: 25,
   },
   access: {
-    read: () => true, // Publicly viewable
-    create: ({ req: { user } }) => Boolean(user),
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    read: publishedOrStaff,
+    create: isContentEditor,
+    update: isContentEditor,
+    delete: isAdmin,
+  },
+  hooks: {
+    afterChange: [revalidateHook([CMS_TAGS.programs], (doc) => ['/programs', `/programs/${doc?.slug}`])],
+    afterDelete: [revalidateHook([CMS_TAGS.programs], (doc) => ['/programs', `/programs/${doc?.slug}`])],
   },
   fields: [
     {
@@ -29,9 +43,20 @@ export const Programs: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      index: true,
+      label: 'URL Slug',
+      hooks: { beforeValidate: [formatSlug('title')] },
       admin: {
         position: 'sidebar',
+        description: 'Filled from the title if left empty. The page lives at /programs/<slug>.',
       },
+    },
+    {
+      name: 'sortOrder',
+      type: 'number',
+      defaultValue: 100,
+      label: 'Display Order',
+      admin: { position: 'sidebar', description: 'Lower numbers appear first on /programs.' },
     },
     {
       name: 'thematicPillar',
@@ -51,8 +76,17 @@ export const Programs: CollectionConfig = {
       label: 'Thematic Intervention Pillar',
     },
     {
+      name: 'pillarLabel',
+      type: 'text',
+      label: 'Card Badge Label',
+      admin: { description: 'Short label on the programme card, e.g. "Digital Inclusion".' },
+    },
+    {
       name: 'status',
       type: 'select',
+      // Drafts add a _status field whose type Payload names enum_programs_status,
+      // the name this field used to have. Give this field its own type name.
+      enumName: ({ tableName }) => `enum_${tableName}_cohort_status`,
       defaultValue: 'active',
       options: [
         { label: 'Enrollment Open', value: 'active' },
@@ -62,6 +96,7 @@ export const Programs: CollectionConfig = {
       ],
       admin: {
         position: 'sidebar',
+        description: 'Archived programmes are hidden from /programs.',
       },
       label: 'Cohort Status',
     },
@@ -70,6 +105,14 @@ export const Programs: CollectionConfig = {
       type: 'textarea',
       required: true,
       label: 'Executive Summary',
+    },
+    {
+      name: 'highlights',
+      type: 'array',
+      label: 'Card Highlights',
+      maxRows: 4,
+      admin: { description: 'Up to four short bullet points shown on the programme card.' },
+      fields: [{ name: 'text', type: 'text', required: true, label: 'Highlight' }],
     },
     {
       name: 'partner',

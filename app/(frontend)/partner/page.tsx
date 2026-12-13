@@ -5,12 +5,38 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Building, Globe, Users, CheckCircle2, Mail, Phone, MapPin, Heart, Send, Award, Laptop } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { submitApplicationAction } from "@/app/actions/submit-form"
+import { useSiteSettings } from "@/components/site-settings-provider"
+import { formatNigerianPhone } from "@/lib/site-settings"
 
 export default function PartnerPage() {
+  const settings = useSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formError, setFormError] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    const field = (key: string) => String(form.get(key) ?? "").trim()
+    const focusSelect = e.currentTarget.elements.namedItem("focus") as HTMLSelectElement | null
+    const focusLabel = focusSelect?.selectedOptions[0]?.text ?? field("focus")
+
+    setIsSubmitting(true)
+    setFormError("")
+    const result = await submitApplicationAction({
+      formType: "partner",
+      fullName: field("contactPerson"),
+      email: field("email"),
+      programInterest: focusLabel,
+      message: `Organization: ${field("organization")}\nPartnership focus: ${focusLabel}\n\n${field("objectives")}`,
+    })
+    setIsSubmitting(false)
+    if (!result.success) {
+      setFormError(result.error)
+      return
+    }
     setSubmitted(true)
   }
 
@@ -249,6 +275,7 @@ export default function PartnerPage() {
                           </label>
                           <input
                             type="text"
+                            name="organization"
                             required
                             placeholder="e.g. Acme Technologies Ltd"
                             className="w-full h-12 px-4 rounded-xl bg-[#faf7f0] border border-[#00521a]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#00521a]"
@@ -261,6 +288,7 @@ export default function PartnerPage() {
                           </label>
                           <input
                             type="text"
+                            name="contactPerson"
                             required
                             placeholder="Full name & title"
                             className="w-full h-12 px-4 rounded-xl bg-[#faf7f0] border border-[#00521a]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#00521a]"
@@ -275,6 +303,7 @@ export default function PartnerPage() {
                           </label>
                           <input
                             type="email"
+                            name="email"
                             required
                             placeholder="partnerships@company.com"
                             className="w-full h-12 px-4 rounded-xl bg-[#faf7f0] border border-[#00521a]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#00521a]"
@@ -286,6 +315,7 @@ export default function PartnerPage() {
                             Partnership Focus *
                           </label>
                           <select
+                            name="focus"
                             className="w-full h-12 px-4 rounded-xl bg-[#faf7f0] border border-[#00521a]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#00521a]"
                           >
                             <option value="tech-lab">Tech & Computer Lab Sponsorship</option>
@@ -303,6 +333,7 @@ export default function PartnerPage() {
                           Partnership Objectives *
                         </label>
                         <textarea
+                          name="objectives"
                           required
                           rows={4}
                           placeholder="Briefly describe your objectives or resources you would like to collaborate on..."
@@ -310,12 +341,19 @@ export default function PartnerPage() {
                         />
                       </div>
 
+                      {formError && (
+                        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                          {formError}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="w-full home-button inline-flex items-center justify-center gap-2 text-center"
+                        disabled={isSubmitting}
+                        className="w-full home-button inline-flex items-center justify-center gap-2 text-center disabled:opacity-60"
                       >
                         <Send className="w-4 h-4" />
-                        <span>Submit Partnership Inquiry</span>
+                        <span>{isSubmitting ? "Submitting…" : "Submit Partnership Inquiry"}</span>
                       </button>
                     </form>
                   )}
@@ -338,26 +376,26 @@ export default function PartnerPage() {
                     <MapPin className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-[#173421]">Port Harcourt (HQ &amp; Labs):</strong><br />
-                      Close B, 1 IPIC Estate, off Akpajo Elelenwo, Port Harcourt, Rivers State
+                      {settings.portHarcourtAddress}
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-[#00521a] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-[#173421]">Abuja (Liaison Office):</strong><br />
-                      888 Olu Awotesu Street, Jabi, Abuja, FCT
+                      {settings.abujaAddress}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-[#f47e28] shrink-0" />
-                    <a href="mailto:caywoodbrowndocs@gmail.com" className="hover:text-[#00521a] font-semibold underline">
-                      caywoodbrowndocs@gmail.com
+                    <a href={`mailto:${settings.officialEmail}`} className="hover:text-[#00521a] font-semibold underline">
+                      {settings.officialEmail}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="w-5 h-5 text-[#996c00] shrink-0" />
-                    <a href="tel:+2348038817059" className="hover:text-[#00521a] font-semibold">
-                      (+234) 803 881 7059
+                    <a href={`tel:${phone.tel}`} className="hover:text-[#00521a] font-semibold">
+                      {phone.display}
                     </a>
                   </div>
                 </div>
@@ -371,7 +409,7 @@ export default function PartnerPage() {
                   Accredited Non-Profit Entity
                 </h4>
                 <p className="text-sm text-[#faf7f0]/80 leading-relaxed">
-                  The Caywood Brown Foundation is officially registered with the Corporate Affairs Commission (CAC) of Nigeria under Registration No. <strong>RC: 0022482</strong>.
+                  The Caywood Brown Foundation is officially registered with the Corporate Affairs Commission (CAC) of Nigeria under Registration No. <strong>{settings.cacRegistration}</strong>.
                 </p>
               </div>
             </div>

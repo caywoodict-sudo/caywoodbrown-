@@ -4,15 +4,38 @@ export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
     useAsTitle: 'name',
-    group: 'System & Users',
+    group: 'Settings',
     defaultColumns: ['name', 'email', 'role', 'createdAt'],
   },
-  auth: true,
+  auth: {
+    // Lock an account for 10 minutes after 5 wrong passwords.
+    maxLoginAttempts: 5,
+    lockTime: 10 * 60 * 1000,
+    tokenExpiration: 8 * 60 * 60,
+  },
   access: {
     read: ({ req: { user } }) => Boolean(user),
     create: ({ req: { user } }) => user?.role === 'admin',
-    update: ({ req: { user } }) => Boolean(user),
+    // Admins can edit anyone; everyone else only their own account.
+    update: ({ req: { user } }) => {
+      if (!user) return false
+      if (user.role === 'admin') return true
+      return { id: { equals: user.id } }
+    },
     delete: ({ req: { user } }) => user?.role === 'admin',
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, operation, req }) => {
+        // The very first account (Payload's create-first-user screen) must be an
+        // admin, or nobody could ever add staff.
+        if (operation === 'create') {
+          const { totalDocs } = await req.payload.count({ collection: 'users', req })
+          if (totalDocs === 0) data.role = 'admin'
+        }
+        return data
+      },
+    ],
   },
   fields: [
     {
@@ -27,8 +50,8 @@ export const Users: CollectionConfig = {
       defaultValue: 'editor',
       options: [
         { label: 'System Administrator (Full Access)', value: 'admin' },
-        { label: 'Content Editor (Programs, News, Events)', value: 'editor' },
-        { label: 'Program & Volunteer Coordinator', value: 'coordinator' },
+        { label: 'Content Editor (website pages, news, events)', value: 'editor' },
+        { label: 'Volunteer Coordinator (volunteers, inquiries, comments)', value: 'coordinator' },
       ],
       required: true,
       access: {

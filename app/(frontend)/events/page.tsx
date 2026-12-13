@@ -5,6 +5,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { Calendar, MapPin, ArrowRight, Heart, Users, ShieldCheck, Filter, Sparkles, CheckCircle2, Phone, Video } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { useSiteSettings } from "@/components/site-settings-provider"
+import { formatNigerianPhone } from "@/lib/site-settings"
 
 interface FoundationEvent {
   id: string
@@ -176,6 +178,8 @@ const verifiedEvents: FoundationEvent[] = [
 const categories = ["All Events", "Public Health Policy & Advocacy", "Health & Immunization", "Humanitarian Relief", "Community Outreaches"]
 
 export default function EventsPage() {
+  const settings = useSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
   const [selectedCategory, setSelectedCategory] = useState("All Events")
   const [eventsList, setEventsList] = useState<FoundationEvent[]>(verifiedEvents)
   const [isFromDb, setIsFromDb] = useState(false)
@@ -184,7 +188,7 @@ export default function EventsPage() {
     let active = true
     async function loadDbEvents() {
       try {
-        const res = await fetch('/api/events')
+        const res = await fetch('/api/site/events')
         if (res.ok) {
           const data = await res.json()
           if (active && data.docs && data.docs.length > 0) {
@@ -564,11 +568,11 @@ export default function EventsPage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href="tel:+2348038817059"
+              href={`tel:${phone.tel}`}
               className="home-button-outline inline-flex items-center gap-2 text-[#faf7f0] border-white/40 hover:bg-white/10"
             >
               <Phone className="h-4 w-4 text-[#c7ed9f]" />
-              <span>Inquiries: +234 803 881 7059</span>
+              <span>Inquiries: {phone.display}</span>
             </a>
           </div>
         </div>

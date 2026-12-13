@@ -4,8 +4,13 @@ import React, { useState } from "react"
 import Link from "next/link"
 import { Mail, MapPin, Phone, Clock, CheckCircle2, Heart, Send, ArrowRight } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { submitApplicationAction } from "@/app/actions/submit-form"
+import { useSiteSettings } from "@/components/site-settings-provider"
+import { formatNigerianPhone } from "@/lib/site-settings"
 
 export default function ContactPage() {
+  const settings = useSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -24,8 +29,26 @@ export default function ContactPage() {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formError, setFormError] = useState("")
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setIsSubmitting(true)
+    setFormError("")
+    const result = await submitApplicationAction({
+      formType: "contact",
+      fullName: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      programInterest: formData.subject,
+      message: formData.message,
+    })
+    setIsSubmitting(false)
+    if (!result.success) {
+      setFormError(result.error)
+      return
+    }
     setFormStatus({
       submitted: true,
       message: "Thank you for reaching out! A member of our team will respond within 24–48 hours.",
@@ -76,8 +99,7 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-serif font-bold text-lg text-[#173421]">Port Harcourt Headquarters & Labs</h4>
                     <p className="text-sm text-[#173421]/75 mt-1 leading-relaxed">
-                      Close B, 1 IPIC Estate, off Akpajo Elelenwo,<br />
-                      Port Harcourt, Rivers State, Nigeria
+                      {settings.portHarcourtAddress}
                     </p>
                   </div>
                 </div>
@@ -90,8 +112,7 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-serif font-bold text-lg text-[#173421]">Abuja National Office</h4>
                     <p className="text-sm text-[#173421]/75 mt-1 leading-relaxed">
-                      883 Olu Awotesu Street, Jabi,<br />
-                      Abuja, Nigeria
+                      {settings.abujaAddress}
                     </p>
                   </div>
                 </div>
@@ -104,13 +125,13 @@ export default function ContactPage() {
                   <div className="space-y-1">
                     <h4 className="font-serif font-bold text-lg text-[#173421]">Email Communications</h4>
                     <p className="text-sm">
-                      <a href="mailto:caywoodbrowndocs@gmail.com" className="hover:text-[#00521a] font-semibold underline text-[#173421]">
-                        caywoodbrowndocs@gmail.com
+                      <a href={`mailto:${settings.officialEmail}`} className="hover:text-[#00521a] font-semibold underline text-[#173421]">
+                        {settings.officialEmail}
                       </a>
                     </p>
                     <p className="text-sm">
-                      <a href="mailto:caywoodbrownfoundation@gmail.com" className="hover:text-[#00521a] font-medium text-[#173421]/80">
-                        caywoodbrownfoundation@gmail.com
+                      <a href={`mailto:${settings.secondaryEmail}`} className="hover:text-[#00521a] font-medium text-[#173421]/80">
+                        {settings.secondaryEmail}
                       </a>
                     </p>
                     <p className="text-xs text-[#173421]/60 pt-0.5">Administration, cohorts & public relations</p>
@@ -125,8 +146,8 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-serif font-bold text-lg text-[#173421]">Direct Helpline</h4>
                     <p className="text-sm font-semibold text-[#173421] mt-1">
-                      <a href="tel:+2348038817059" className="hover:text-[#00521a] transition-colors">
-                        (+234) 803 881 7059
+                      <a href={`tel:${phone.tel}`} className="hover:text-[#00521a] transition-colors">
+                        {phone.display}
                       </a>
                     </p>
                     <p className="text-xs text-[#173421]/60 mt-0.5">Mon–Fri: 8:00am – 5:00pm WAT</p>
@@ -263,12 +284,19 @@ export default function ContactPage() {
                         />
                       </div>
 
+                      {formError && (
+                        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                          {formError}
+                        </p>
+                      )}
+
                       <button
                         type="submit"
-                        className="w-full home-button inline-flex items-center justify-center gap-2 text-center"
+                        disabled={isSubmitting}
+                        className="w-full home-button inline-flex items-center justify-center gap-2 text-center disabled:opacity-60"
                       >
                         <Send className="w-4 h-4" />
-                        <span>Send Message</span>
+                        <span>{isSubmitting ? "Sending…" : "Send Message"}</span>
                       </button>
 
                       <p className="text-[11px] text-center text-[#173421]/60 mt-2">

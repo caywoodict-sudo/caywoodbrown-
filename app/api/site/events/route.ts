@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
+import { publishedOnly } from '@/collections/hooks'
 import { getCloudinaryUrl } from '@/lib/cloudinary'
 
 export const dynamic = 'force-dynamic'
@@ -183,6 +184,8 @@ const fallbackEvents = [
   },
 ]
 
+type FallbackEvent = (typeof fallbackEvents)[number]
+
 export async function GET() {
   try {
     const payload = await getPayloadClient()
@@ -194,61 +197,43 @@ export async function GET() {
       })
     }
 
+    // Read-only: a public GET must never write to the database. Seed missing
+    // events with POST /api/seed instead.
     const { docs } = await payload.find({
       collection: 'events',
+      where: publishedOnly,
+      sort: '-eventDate',
+      depth: 1,
       limit: 50,
     })
 
-    // Auto-seed any missing fallback events into Payload DB
-    const existingSlugs = new Set((docs || []).map((d: any) => d.slug))
-    for (const evt of fallbackEvents) {
-      if (!existingSlugs.has(evt.slug)) {
-        try {
-          await payload.create({
-            collection: 'events',
-            data: {
-              title: evt.title,
-              slug: evt.slug,
-              category: evt.category.includes('Policy') || evt.category.includes('Advocacy') ? 'advocacy' : evt.category.includes('Health') ? 'health' : evt.category.includes('Relief') ? 'relief' : evt.category.includes('Skills') ? 'skills' : 'outreach',
-              eventDate: evt.eventDate,
-              location: evt.location,
-              summary: evt.summary,
-              featuredOnHome: evt.featuredOnHome,
-            },
-          })
-        } catch {
-          // ignore duplicate insert errors
-        }
-      }
+    if (!docs || docs.length === 0) {
+      return NextResponse.json({
+        success: true,
+        source: 'fallback_empty_db',
+        docs: fallbackEvents,
+      })
     }
 
-    // Refresh docs after ensuring all exist
-    const { docs: allDocs } = await payload.find({
-      collection: 'events',
-      limit: 50,
-    })
-
-    const finalDocsList = allDocs && allDocs.length > 0 ? allDocs : docs
-
     // Map payload docs into format expected by UI
-    const formattedDocs = (finalDocsList || []).map((doc: any) => {
-      const matchingFallback = fallbackEvents.find((f) => f.slug === doc.slug) || {}
+    const formattedDocs = docs.map((doc: any) => {
+      const matchingFallback: Partial<FallbackEvent> = fallbackEvents.find((f) => f.slug === doc.slug) ?? {}
       return {
         id: doc.slug || String(doc.id),
         slug: doc.slug || String(doc.id),
         title: doc.title,
-        subtitle: matchingFallback.subtitle || `Official Campaign • ${doc.location}`,
+        subtitle: doc.subtitle || matchingFallback.subtitle || `Official Campaign • ${doc.location}`,
         category: doc.category === 'advocacy' ? 'Public Health Policy & Advocacy' : doc.category === 'health' ? 'Health & Immunization' : doc.category === 'relief' ? 'Humanitarian Relief' : doc.category === 'skills' ? 'Skills Camp & Bootcamps' : 'Community Outreaches',
         date: doc.eventDate ? new Date(doc.eventDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : matchingFallback.date || 'Upcoming',
         eventDate: doc.eventDate,
         location: doc.location,
         lead: doc.summary,
         summary: doc.summary,
-        image: typeof doc.coverImage === 'object' && doc.coverImage?.url ? doc.coverImage.url : getCloudinaryUrl(matchingFallback.image || '/images/events/impa-banner.jpg'),
+        image: typeof doc.coverImage === 'object' && (doc.coverImage?.cloudinaryUrl || doc.coverImage?.url) ? doc.coverImage.cloudinaryUrl || doc.coverImage.url : getCloudinaryUrl(matchingFallback.image || '/images/events/impa-banner.jpg'),
         secondaryImage: getCloudinaryUrl(matchingFallback.secondaryImage || '/images/events/impa-volunteers.jpg'),
-        badgeText: matchingFallback.badgeText || 'Official Foundation Event',
-        collaborators: matchingFallback.collaborators || ['Caywood Brown Foundation Leadership', 'Community Partners'],
-        keyActivities: matchingFallback.keyActivities || ['Community engagement and youth mobilization', 'Direct beneficiary support and resources'],
+        badgeText: doc.badgeText || matchingFallback.badgeText || 'Official Foundation Event',
+        collaborators: (doc.collaborators?.length ? doc.collaborators.map((c: any) => c.name) : null) || matchingFallback.collaborators || ['Caywood Brown Foundation Leadership', 'Community Partners'],
+        keyActivities: (doc.keyActivities?.length ? doc.keyActivities.map((a: any) => a.text) : null) || matchingFallback.keyActivities || ['Community engagement and youth mobilization', 'Direct beneficiary support and resources'],
         isHeroSpotlight: doc.slug === 'world-immunization-day-impa' || matchingFallback.isHeroSpotlight || false,
         featuredOnHome: doc.featuredOnHome ?? matchingFallback.featuredOnHome ?? true,
       }

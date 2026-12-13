@@ -1,50 +1,17 @@
-"use client"
-
 import React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Mail, ArrowRight, Heart } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { getSiteSettings, getTeamMembers } from "@/lib/cms"
 
-const boardMembers = [
-  {
-    name: "Senator Dr. Ipalibo Harry Banigo",
-    role: "Founder & Chairperson",
-    bio: "Visionary public health leader and philanthropist who established the Caywood Brown Foundation in 2006 in memory of her late father, Caywood Brown. Dedicated to empowering youth across the Niger Delta.",
-    image: "/images/about/senator-scaled.jpg",
-    email: "caywoodbrowndocs@gmail.com",
-  },
-  {
-    name: "Dr. Emeka Obi",
-    role: "Executive Coordinator",
-    bio: "Oversees daily operations and strategic partnerships across the Niger Delta region.",
-    image: "",
-    email: "emeka.obi@caywoodbrown.org",
-  },
-  {
-    name: "Grace Nwosu",
-    role: "Head of Digital Programs",
-    bio: "Leads the Google Digital Skills training and computer lab operations.",
-    image: "",
-    email: "grace.nwosu@caywoodbrown.org",
-  },
-  {
-    name: "Pastor James Okoro",
-    role: "Community Health Lead",
-    bio: "Coordinates vaccination campaigns, IMPA outreaches, and youth wellness programs.",
-    image: "",
-    email: "james.okoro@caywoodbrown.org",
-  },
-  {
-    name: "Blessing Amaeshi",
-    role: "Creative Arts Director",
-    bio: "Directs music production training, drumming workshops, and studio mentorship.",
-    image: "",
-    email: "blessing.amaeshi@caywoodbrown.org",
-  }
-]
+export const metadata = {
+  title: "Leadership & Team",
+  description: "Meet the founder and leadership of the Caywood Brown Foundation.",
+}
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const [boardMembers, settings] = await Promise.all([getTeamMembers(), getSiteSettings()])
   return (
     <div className="home-page min-h-screen">
       {/* ─── 1. HERO SECTION (Botanical Canopy) ─── */}
@@ -77,14 +44,14 @@ export default function TeamPage() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
             {boardMembers.map((member, idx) => (
               <div
-                key={idx}
+                key={`${member.name}-${idx}`}
                 className="group rounded-3xl bg-white border border-[#00521a]/15 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#00521a]/5 flex items-center justify-center">
-                    {member.image ? (
+                    {member.photo ? (
                       <Image
-                        src={member.image}
+                        src={member.photo}
                         alt={member.name}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -111,13 +78,13 @@ export default function TeamPage() {
 
                 <div className="px-7 pb-6 pt-4 border-t border-[#00521a]/10 flex items-center justify-between text-xs text-[#173421]/70">
                   <a
-                    href={`mailto:${member.email}?subject=${encodeURIComponent(`Inquiry for ${member.name} - Caywood Brown Foundation`)}`}
+                    href={`mailto:${member.email || settings.officialEmail}?subject=${encodeURIComponent(`Inquiry for ${member.name} - ${settings.foundationName}`)}`}
                     className="inline-flex items-center gap-1.5 font-semibold text-[#00521a] hover:text-[#f47e28] transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>Contact Office</span>
                   </a>
-                  <span className="text-[11px] uppercase tracking-wider text-[#173421]/40 font-medium">Rivers State, NG</span>
+                  <span className="text-[11px] uppercase tracking-wider text-[#173421]/40 font-medium">{member.location || "Rivers State, NG"}</span>
                 </div>
               </div>
             ))}

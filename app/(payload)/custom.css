@@ -1,0 +1,24 @@
+/* Caywood Brown brand accents for the admin panel. */
+:root {
+  --theme-success-500: #00521a;
+  --theme-success-600: #004315;
+}
+
+.btn--style-primary {
+  background-color: #00521a;
+  color: #faf7f0;
+}
+
+.btn--style-primary:hover:not(:disabled) {
+  background-color: #173421;
+}
+
+.template-minimal--login,
+.template-minimal {
+  background: linear-gradient(180deg, #faf7f0 0%, #eef4e6 100%);
+}
+
+html[data-theme='dark'] .template-minimal--login,
+html[data-theme='dark'] .template-minimal {
+  background: #0f1d14;
+}

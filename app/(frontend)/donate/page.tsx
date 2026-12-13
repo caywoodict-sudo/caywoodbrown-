@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight, Mail, Building2, ShieldCheck, CheckCircle2 } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
 import CopyAccountButton from "@/components/copy-account-button"
+import { formatNigerianPhone, getSiteSettings } from "@/lib/cms"
 
 const programmes = [
   {
@@ -22,7 +23,11 @@ const programmes = [
   },
 ]
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  const settings = await getSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
+  const receiptMailto = `mailto:${settings.officialEmail}?subject=${encodeURIComponent(`Donation Receipt Notification - ${settings.accountNumber}`)}`
+
   return (
     <div className="bg-[#faf7f0] text-[#142118]">
       <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
@@ -88,39 +93,39 @@ export default function DonatePage() {
                 <div className="space-y-4 rounded-2xl bg-[#faf7f0] p-6 border border-[#00521a]/10 text-[#173421]">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#173421]/60 block">Bank Name</span>
-                    <span className="text-lg font-bold text-[#00521a]">Union Bank</span>
+                    <span className="text-lg font-bold text-[#00521a]">{settings.bankName}</span>
                   </div>
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#173421]/60 block">Account Name</span>
-                    <span className="text-base font-bold text-[#173421] tracking-wide">CAYWOOD BROWN FOUNDATION</span>
+                    <span className="text-base font-bold text-[#173421] tracking-wide">{settings.accountName}</span>
                   </div>
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#173421]/60 block">Account Number (NUBAN)</span>
                     <div className="flex flex-wrap items-center justify-between gap-3 mt-1">
-                      <span className="font-mono text-2xl font-bold tracking-widest text-[#00521a]">0056692414</span>
-                      <CopyAccountButton accountNumber="0056692414" />
+                      <span className="font-mono text-2xl font-bold tracking-widest text-[#00521a]">{settings.accountNumber}</span>
+                      <CopyAccountButton accountNumber={settings.accountNumber} />
                     </div>
                   </div>
                 </div>
 
                 <p className="mt-4 text-xs text-[#173421]/70 leading-relaxed">
-                  After initiating a transfer, kindly email your payment confirmation or teller reference to <a href="mailto:caywoodbrowndocs@gmail.com" className="font-semibold text-[#00521a] underline">caywoodbrowndocs@gmail.com</a> for an official tax receipt.
+                  {settings.donationInstructions}
                 </p>
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#00521a]/10 flex flex-wrap gap-4">
                 <a
-                  href="mailto:caywoodbrowndocs@gmail.com?subject=Donation%20Receipt%20Notification%20-%200056692414"
+                  href={receiptMailto}
                   className="inline-flex items-center gap-2 rounded-full bg-[#00521a] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#173421] transition-colors"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Notify Transfer</span>
                 </a>
                 <a
-                  href="tel:+2348038817059"
+                  href={`tel:${phone.tel}`}
                   className="inline-flex items-center gap-2 rounded-full border border-[#00521a]/30 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#00521a] hover:bg-[#00521a] hover:text-white transition-colors"
                 >
-                  <span>Helpline: (+234) 803 881 7059</span>
+                  <span>Helpline: {phone.display}</span>
                 </a>
               </div>
             </div>
@@ -147,7 +152,7 @@ export default function DonatePage() {
                   <p className="font-bold text-sm text-[#00521a]">Donations by Cheque</p>
                   <p className="leading-relaxed">
                     Make cheques payable to: <strong className="text-[#173421]">Caywood Brown Foundation</strong><br />
-                    Mail or deliver to: <strong>888 Olu Awotesu Street, Jabi, Abuja, FCT, Nigeria</strong> or <strong>Close B, 1 IPIC Estate, off Akpajo Elelenwo, Port Harcourt</strong>.
+                    Mail or deliver to: <strong>{settings.abujaAddress}</strong> or <strong>{settings.portHarcourtAddress}</strong>.
                   </p>
                   <p className="text-[#173421]/60">
                     Kindly state your name, phone number, and intended program on the back of the cheque.

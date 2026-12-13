@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, isCoordinator } from './hooks'
 
 export const Volunteers: CollectionConfig = {
   slug: 'volunteers',
@@ -8,14 +9,21 @@ export const Volunteers: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'fullName',
-    group: 'Volunteer Management',
-    defaultColumns: ['fullName', 'status', 'volunteerId', 'assignedDepartment', 'email', 'phone', 'highestQualification', 'createdAt'],
+    group: 'Inbox',
+    defaultColumns: ['fullName', 'status', 'volunteerId', 'assignedDepartment', 'email', 'phone', 'createdAt'],
+    listSearchableFields: ['fullName', 'email', 'phone', 'volunteerId'],
+    description: 'Applications from the volunteer registration form. Use the buttons above the list to export or print.',
+    components: {
+      beforeListTable: ['@/components/admin/VolunteerExportBar#VolunteerExportBar'],
+    },
   },
   access: {
-    read: ({ req: { user } }) => Boolean(user),
-    create: () => true, // Public applicant submissions allowed
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    // Personal data: admins and coordinators only. The public registration form
+    // saves through /api/site/volunteers on the server, not through this API.
+    read: isCoordinator,
+    create: isCoordinator,
+    update: isCoordinator,
+    delete: isAdmin,
   },
   fields: [
     // ─── ADMIN SIDEBAR CONTROLS ───

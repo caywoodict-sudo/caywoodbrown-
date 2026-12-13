@@ -4,6 +4,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { Calendar, MapPin, ArrowLeft, Heart, Users, CheckCircle2, Phone, ArrowRight, Sparkles } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { formatNigerianPhone, getEventDetail, getSiteSettings } from "@/lib/cms"
 
 interface EventData {
   title: string
@@ -195,7 +196,9 @@ const eventDetails: Record<string, EventData> = {
 
 export default async function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const event = eventDetails[id]
+  const phone = formatNigerianPhone((await getSiteSettings()).officialPhone)
+  // Hand-written recaps first; anything else is an event published in the CMS.
+  const event: EventData | null = eventDetails[id] ?? (await getEventDetail(id))
 
   if (!event) {
     notFound()
@@ -285,6 +288,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
               )}
 
               {/* Key Activities */}
+              {event.keyActivities.length > 0 && (
               <div className="bg-white rounded-3xl p-8 border border-[#00521a]/15 shadow-sm space-y-4">
                 <h3 className="font-serif text-2xl text-[#173421]">Core Outreach Highlights</h3>
                 <ul className="space-y-3">
@@ -296,6 +300,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                   ))}
                 </ul>
               </div>
+              )}
 
             </div>
 
@@ -303,6 +308,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
             <div className="lg:col-span-4 space-y-8 sticky top-28">
               
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#00521a]/15 shadow-sm space-y-6">
+                {event.collaborators.length > 0 && (
+                <>
                 <h3 className="home-label text-[#00521a]">Strategic Collaborators</h3>
                 <div className="flex flex-wrap gap-2">
                   {event.collaborators.map((c) => (
@@ -314,6 +321,8 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                     </span>
                   ))}
                 </div>
+                </>
+                )}
 
                 <div className="border-t border-[#00521a]/10 pt-6 space-y-3">
                   <p className="text-xs text-[#173421]/70 leading-relaxed">
@@ -342,11 +351,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                   Reach out directly to our field coordinator desk in Port Harcourt.
                 </p>
                 <a
-                  href="tel:+2348038817059"
+                  href={`tel:${phone.tel}`}
                   className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f6ce40] hover:underline"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>+234 803 881 7059</span>
+                  <span>{phone.display}</span>
                 </a>
               </div>
 

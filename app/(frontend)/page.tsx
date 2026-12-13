@@ -6,8 +6,12 @@ import ThematicPillars from "@/components/thematic-pillars"
 import FeaturedEvents from "@/components/featured-events"
 import PartnersMarquee from "@/components/partners-marquee"
 import CopyAccountButton from "@/components/copy-account-button"
+import { getHomeTestimonials, getSiteSettings } from "@/lib/cms"
 
-export default function Home() {
+export default async function Home() {
+  const [settings, testimonials] = await Promise.all([getSiteSettings(), getHomeTestimonials()])
+  const featuredStory = testimonials.find((t) => t.isFeaturedStory)
+  const storyCards = testimonials.filter((t) => t !== featuredStory).slice(0, 6)
   return (
     <div className="home-page">
       <HeroNarrative />
@@ -91,131 +95,72 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Featured Long-Form Impact Story */}
-          <div className="rounded-3xl bg-white p-8 sm:p-10 border border-[#00521a]/15 shadow-sm space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#df6827] block">
-              Featured Alumna Story · Computer Appreciation Program
-            </span>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#173421] font-bold leading-tight">
-              &ldquo;Free Computer Training Turned My Job Outputs Around&rdquo;
-            </h3>
-            <blockquote className="text-base sm:text-lg text-[#173421]/85 leading-relaxed italic">
-              &ldquo;For years, I was a full-time young housewife. When I eventually stepped into the workforce as an office assistant, I quickly realized that my lack of computer skills was holding me back. The cost of commercial classes was out of reach on my modest salary. Just when I was about to give up, a concerned friend told me about the free computer appreciation training at Caywood Brown Foundation. With hesitation and hope, I walked through their doors in Port Harcourt. What I found was not just a training program, but a lifeline. Today, my work output has dramatically improved, my confidence soared, my boss took notice — and I was recently promoted!&rdquo;
-            </blockquote>
-            <p className="text-sm font-semibold text-[#00521a] pt-2 border-t border-[#00521a]/10">
-              <cite className="not-italic">— Mrs. A., Office Assistant &amp; Small Business Administrator, Port Harcourt</cite>
-            </p>
-          </div>
+          {/* Featured Long-Form Impact Story (CMS: Beneficiary Testimonials) */}
+          {featuredStory && (
+            <div className="rounded-3xl bg-white p-8 sm:p-10 border border-[#00521a]/15 shadow-sm space-y-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#df6827] block">
+                Featured Story · {featuredStory.programLabel}
+              </span>
+              {featuredStory.headline && (
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#173421] font-bold leading-tight">
+                  &ldquo;{featuredStory.headline}&rdquo;
+                </h3>
+              )}
+              <blockquote className="text-base sm:text-lg text-[#173421]/85 leading-relaxed italic">
+                &ldquo;{featuredStory.quote}&rdquo;
+              </blockquote>
+              <p className="text-sm font-semibold text-[#00521a] pt-2 border-t border-[#00521a]/10">
+                <cite className="not-italic">— {featuredStory.personName}, {featuredStory.roleOrProgram}</cite>
+              </p>
+            </div>
+          )}
 
-          {/* 6 Authentic Beneficiary Cards from Database & Archives */}
+          {/* Beneficiary cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#00521a]">Digital Literacy</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;Learning the basics changed my entire career path. From having zero confidence on a keyboard to mastering Microsoft Office and data entry, I am now gainfully employed.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#00521a]/10">
-                  <Image src="/images/testimonials/madam-1.png" alt="Blessing E." fill className="object-cover" />
+            {storyCards.map((story, idx) => {
+              const accent = idx % 2 === 0 ? "#00521a" : "#df6827"
+              const initials = story.personName
+                .replace(/[^A-Za-z ]/g, "")
+                .split(" ")
+                .filter(Boolean)
+                .map((part) => part[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase()
+              return (
+                <div
+                  key={`${story.personName}-${idx}`}
+                  className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2.5">
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>
+                      {story.programLabel}
+                    </span>
+                    <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
+                      &ldquo;{story.quote}&rdquo;
+                    </blockquote>
+                  </div>
+                  <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
+                    {story.photo ? (
+                      <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#00521a]/10">
+                        <Image src={story.photo} alt={story.personName} fill sizes="36px" className="object-cover" />
+                      </div>
+                    ) : (
+                      <div
+                        className="w-9 h-9 rounded-full text-white flex items-center justify-center font-bold text-xs shrink-0"
+                        style={{ backgroundColor: accent }}
+                      >
+                        {initials}
+                      </div>
+                    )}
+                    <div>
+                      <cite className="text-[#173421] block font-bold not-italic">{story.personName}</cite>
+                      <span className="text-[#173421]/60">{story.roleOrProgram}</span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Blessing E., 22</cite>
-                  <span className="text-[#173421]/60">Office Assistant, Rivers State</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#df6827]">Music Academy</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;A skill that now pays my bills. The practical drum kit and live performance sessions took my raw interest and turned it into a viable career as a session instrumentalist.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#df6827]/10">
-                  <Image src="/images/testimonials/madam-2.png" alt="Peterson Tochukwu" fill className="object-cover" />
-                </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Peterson Tochukwu</cite>
-                  <span className="text-[#173421]/60">Session Drummer, Port Harcourt</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#00521a]">Youth Rehabilitation</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;When substance addiction almost destroyed my future, the foundation gave me a structured path to recovery, psychosocial counseling, and a true second chance at life.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#00521a]/10">
-                  <Image src="/images/testimonials/madam-4.png" alt="Rio P." fill className="object-cover" />
-                </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Rio P.</cite>
-                  <span className="text-[#173421]/60">Rehabilitation Graduate &amp; Peer Mentor</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#00521a]">Volunteerism Academy</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;As an unemployed graduate, six months of volunteer internship in a partner firm gave me workplace ethics, leadership habits, and the professional network that led to full-time employment.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#00521a] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                  HS
-                </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Hope S.</cite>
-                  <span className="text-[#173421]/60">Multinational Professional, Academy Alumna</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#df6827]">Youth Health &amp; Wellness</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;The school-based health session taught us about hygiene, nutrition, and emotional wellness. I finally understand how to take charge of my health and help my younger siblings.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#df6827] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                  EV
-                </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Evelyn</cite>
-                  <span className="text-[#173421]/60">SS2 Student, Rivers Secondary School</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#faf7f0] border border-[#00521a]/10 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#00521a]">Girl Child Advocacy</span>
-                <blockquote className="text-sm text-[#173421]/85 italic leading-relaxed">
-                  &ldquo;The leadership workshops and safe-space dialogues broke the fear holding me back. For the first time, I felt confident speaking up and advocating for my education.&rdquo;
-                </blockquote>
-              </div>
-              <div className="pt-3 border-t border-[#00521a]/10 text-xs flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#00521a] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                  MP
-                </div>
-                <div>
-                  <cite className="text-[#173421] block font-bold not-italic">Mercy P.</cite>
-                  <span className="text-[#173421]/60">Youth Advocate &amp; Scholarship Recipient</span>
-                </div>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -256,11 +201,11 @@ export default function Home() {
                 <div className="text-sm">
                   <span className="font-bold block text-[#00521a] mb-1">Direct Bank Transfer</span>
                   <div className="text-[#173421]">
-                    <span className="block text-sm">Union Bank · <strong className="font-mono text-base">0056692414</strong></span>
-                    <span className="text-xs text-[#173421]/70">CAYWOOD BROWN FOUNDATION</span>
+                    <span className="block text-sm">{settings.bankName} · <strong className="font-mono text-base">{settings.accountNumber}</strong></span>
+                    <span className="text-xs text-[#173421]/70">{settings.accountName}</span>
                   </div>
                 </div>
-                <CopyAccountButton accountNumber="0056692414" />
+                <CopyAccountButton accountNumber={settings.accountNumber} />
               </div>
             </div>
           </div>

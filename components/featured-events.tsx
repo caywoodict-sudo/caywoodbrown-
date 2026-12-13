@@ -41,7 +41,7 @@ export default function FeaturedEvents() {
     let active = true
     async function loadDbEvents() {
       try {
-        const res = await fetch("/api/events")
+        const res = await fetch("/api/site/events")
         if (res.ok) {
           const data = await res.json()
           if (active && data.docs && data.docs.length > 0) {

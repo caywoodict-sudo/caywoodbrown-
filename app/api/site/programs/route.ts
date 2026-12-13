@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
+import { publishedOnly } from '@/collections/hooks'
 import { getCloudinaryUrl } from '@/lib/cloudinary'
 
 export const dynamic = 'force-dynamic'
@@ -91,6 +92,8 @@ const fallbackPrograms = [
   },
 ]
 
+type FallbackProgram = (typeof fallbackPrograms)[number]
+
 export async function GET() {
   try {
     const payload = await getPayloadClient()
@@ -104,6 +107,9 @@ export async function GET() {
 
     const { docs } = await payload.find({
       collection: 'programs',
+      where: publishedOnly,
+      sort: 'sortOrder',
+      depth: 1,
       limit: 50,
     })
 
@@ -116,7 +122,7 @@ export async function GET() {
     }
 
     const formattedDocs = docs.map((doc: any) => {
-      const matching = fallbackPrograms.find((p) => p.slug === doc.slug) || {}
+      const matching: Partial<FallbackProgram> = fallbackPrograms.find((p) => p.slug === doc.slug) ?? {}
       return {
         id: doc.slug || String(doc.id),
         slug: doc.slug || String(doc.id),

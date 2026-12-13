@@ -1,4 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import { CMS_TAGS, revalidateHook } from '@/lib/revalidate'
+import { formatSlug, isAdmin, isContentEditor, publishedOrStaff } from './hooks'
+import { previewUrl } from './preview'
+
+const postPaths = (doc: { slug?: string } | undefined) => ['/blog', `/blog/${doc?.slug ?? ''}`]
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -8,14 +13,33 @@ export const Posts: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    group: 'Editorial & News',
-    defaultColumns: ['title', 'category', 'status', 'publishedAt'],
+    group: 'Website Content',
+    defaultColumns: ['title', 'category', '_status', 'publishedAt'],
+    description: 'Articles on /blog. Use "Save Draft" to work privately and "Publish" to go live.',
+    livePreview: { url: ({ data }) => previewUrl(`/blog/${data?.slug ?? ''}`) },
+    preview: (doc) => previewUrl(`/blog/${doc?.slug ?? ''}`),
+  },
+  versions: {
+    drafts: { autosave: { interval: 1500 }, schedulePublish: false },
+    maxPerDoc: 25,
   },
   access: {
-    read: () => true, // Publicly viewable
-    create: ({ req: { user } }) => Boolean(user),
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    read: publishedOrStaff,
+    create: isContentEditor,
+    update: isContentEditor,
+    delete: isAdmin,
+  },
+  hooks: {
+    beforeChange: [
+      ({ data, req, operation }) => {
+        // Stamp the first publish date and the author automatically.
+        if (data._status === 'published' && !data.publishedAt) data.publishedAt = new Date().toISOString()
+        if (operation === 'create' && !data.author && req.user) data.author = req.user.id
+        return data
+      },
+    ],
+    afterChange: [revalidateHook([CMS_TAGS.posts], postPaths)],
+    afterDelete: [revalidateHook([CMS_TAGS.posts], postPaths)],
   },
   fields: [
     {
@@ -29,8 +53,12 @@ export const Posts: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      index: true,
+      label: 'URL Slug',
+      hooks: { beforeValidate: [formatSlug('title')] },
       admin: {
         position: 'sidebar',
+        description: 'Filled from the title if left empty. The article lives at /blog/<slug>.',
       },
     },
     {
@@ -46,24 +74,11 @@ export const Posts: CollectionConfig = {
       label: 'Category',
     },
     {
-      name: 'status',
-      type: 'select',
-      defaultValue: 'draft',
-      options: [
-        { label: 'Draft', value: 'draft' },
-        { label: 'Published', value: 'published' },
-        { label: 'Archived', value: 'archived' },
-      ],
-      admin: {
-        position: 'sidebar',
-      },
-      label: 'Publication Status',
-    },
-    {
       name: 'publishedAt',
       type: 'date',
       admin: {
         position: 'sidebar',
+        description: 'Set automatically on first publish; change it to back-date an article.',
       },
       label: 'Publish Date',
     },

@@ -6,7 +6,7 @@ import HeroFoliage from "@/components/hero-foliage"
 export default function HeroNarrative() {
   return (
     <div className="overflow-hidden">
-      <section className="opening-hero relative flex min-h-[100svh] items-center justify-center bg-[#12291b] px-6 pb-16 sm:pb-28 pt-28 text-center text-[#f7f2e7]">
+      <section className="opening-hero relative flex min-h-[100svh] flex-col items-center justify-center bg-[#12291b] px-6 pb-16 sm:pb-28 pt-28 text-center text-[#f7f2e7]">
         <HeroFoliage />
         <div className="relative z-10 mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#c7ed9f] sm:text-sm">
@@ -43,7 +43,7 @@ export default function HeroNarrative() {
         </div>
         <a
           href="#our-origins"
-          className="absolute bottom-20 sm:bottom-8 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em] text-[#f7f2e7]/80 hover:text-[#f5a246] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="relative z-10 mt-12 inline-flex items-center sm:absolute sm:bottom-8 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em] text-[#f7f2e7]/80 hover:text-[#f5a246] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           Our Story &amp; Founder <ArrowDown className="h-4 w-4" />
         </a>

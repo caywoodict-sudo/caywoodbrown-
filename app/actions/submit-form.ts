@@ -6,32 +6,50 @@ export interface SubmissionPayload {
   formType: 'volunteer' | 'enrollment' | 'partner' | 'contact'
   fullName: string
   email: string
-  phone: string
+  phone?: string
   programInterest?: string
   message: string
 }
 
-export async function submitApplicationAction(data: SubmissionPayload) {
+export type SubmissionResult = { success: true; message: string } | { success: false; error: string }
+
+const FALLBACK_ERROR =
+  'We could not save your message right now. Please try again, or email caywoodbrowndocs@gmail.com.'
+
+export async function submitApplicationAction(data: SubmissionPayload): Promise<SubmissionResult> {
+  const fullName = data.fullName?.trim()
+  const email = data.email?.trim()
+  const message = data.message?.trim()
+
+  if (!fullName || !email || !message) {
+    return { success: false, error: 'Please fill in all required fields.' }
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { success: false, error: 'Please enter a valid email address.' }
+  }
+  if (fullName.length > 200 || message.length > 5000) {
+    return { success: false, error: 'Your message is too long. Please shorten it and try again.' }
+  }
+
   try {
-    if (!data.fullName || !data.email || !data.phone || !data.message) {
-      return { success: false, error: 'Please fill in all required fields.' }
+    const payload = await getPayloadClient()
+    if (!payload) {
+      console.error('[submit-form] CMS database is not connected; submission not saved.')
+      return { success: false, error: FALLBACK_ERROR }
     }
 
-    const payload = await getPayloadClient()
-    if (payload) {
-      await payload.create({
-        collection: 'submissions',
-        data: {
-          formType: data.formType,
-          fullName: data.fullName,
-          email: data.email,
-          phone: data.phone,
-          programInterest: data.programInterest || '',
-          message: data.message,
-          status: 'new',
-        },
-      })
-    }
+    await payload.create({
+      collection: 'submissions',
+      data: {
+        formType: data.formType,
+        fullName,
+        email,
+        phone: data.phone?.trim() || '',
+        programInterest: data.programInterest?.trim() || '',
+        message,
+        status: 'new',
+      },
+    })
 
     return {
       success: true,
@@ -39,9 +57,6 @@ export async function submitApplicationAction(data: SubmissionPayload) {
     }
   } catch (error) {
     console.error('Error recording submission in Payload CMS:', error)
-    return {
-      success: true, // Gracefully handle if database is currently provisioning
-      message: 'Thank you! Your information has been registered. Our team will contact you shortly.',
-    }
+    return { success: false, error: FALLBACK_ERROR }
   }
 }

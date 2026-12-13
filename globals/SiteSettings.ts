@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { CMS_TAGS, revalidateHook } from '@/lib/revalidate'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -8,7 +9,12 @@ export const SiteSettings: GlobalConfig = {
     update: ({ req: { user } }) => Boolean(user && (user.role === 'admin' || user.role === 'editor')),
   },
   admin: {
-    group: 'Administration',
+    group: 'Settings',
+    description: 'Contact details, bank account and social links shown in the footer, contact page and donate page.',
+  },
+  hooks: {
+    // Contact details appear on every page, so refresh the whole site layout.
+    afterChange: [revalidateHook([CMS_TAGS.settings], () => ['/'])],
   },
   fields: [
     {
@@ -36,6 +42,12 @@ export const SiteSettings: GlobalConfig = {
               defaultValue: 'caywoodbrowndocs@gmail.com',
               required: true,
               label: 'Official Documents & Secretariat Email',
+            },
+            {
+              name: 'secondaryEmail',
+              type: 'email',
+              defaultValue: 'caywoodbrownfoundation@gmail.com',
+              label: 'General Enquiries Email (shown on the contact page)',
             },
             {
               name: 'officialPhone',
@@ -108,25 +120,30 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'bankName',
               type: 'text',
-              defaultValue: 'Zenith Bank',
+              defaultValue: 'Union Bank',
               label: 'Primary Bank Name',
             },
             {
               name: 'accountName',
               type: 'text',
-              defaultValue: 'Caywood Brown Foundation',
+              defaultValue: 'CAYWOOD BROWN FOUNDATION',
               label: 'Account Name',
             },
             {
               name: 'accountNumber',
               type: 'text',
-              defaultValue: '1014902834',
+              defaultValue: '0056692414',
               label: 'NUBAN Account Number',
+              admin: {
+                description: 'Shown on the donate, home and FAQ pages. Double-check every digit before saving.',
+              },
+              validate: (value: string | null | undefined) =>
+                !value || /^\d{10}$/.test(value) ? true : 'A NUBAN account number has exactly 10 digits.',
             },
             {
               name: 'donationInstructions',
               type: 'textarea',
-              defaultValue: 'Please include your full name as payment reference and send proof of donation to caywoodbrowndocs@gmail.com for your official donor receipt.',
+              defaultValue: 'After initiating a transfer, kindly email your payment confirmation or teller reference to caywoodbrowndocs@gmail.com for an official tax receipt.',
               label: 'Donation Remittance Instructions',
             },
           ],
@@ -137,6 +154,7 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'facebookUrl',
               type: 'text',
+              defaultValue: 'https://facebook.com/caywoodbrownfoundation',
               label: 'Facebook Page URL',
             },
             {
@@ -147,11 +165,13 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'instagramUrl',
               type: 'text',
+              defaultValue: 'https://instagram.com/caywoodbrownfoundation',
               label: 'Instagram Profile URL',
             },
             {
               name: 'linkedinUrl',
               type: 'text',
+              defaultValue: 'https://linkedin.com/company/caywood-brown-foundation',
               label: 'LinkedIn Organization URL',
             },
             {

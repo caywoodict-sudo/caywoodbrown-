@@ -3,6 +3,9 @@ import type { Metadata, Viewport } from "next"
 import "@/app/globals.css"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import { SiteSettingsProvider } from "@/components/site-settings-provider"
+import PreviewBanner from "@/components/preview-banner"
+import { getSiteSettings } from "@/lib/cms"
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -158,11 +161,13 @@ const jsonLd = {
   ],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const settings = await getSiteSettings()
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -208,6 +213,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-[#12291b] text-[#faf7f0]" suppressHydrationWarning>
         {/* Dedicated root container insulating React tree from extension DOM injections */}
+        <SiteSettingsProvider value={settings}>
         <div id="__app_root" suppressHydrationWarning className="min-h-screen flex flex-col justify-between">
           <a
             href="#main-content"
@@ -218,7 +224,9 @@ export default function RootLayout({
           <Header />
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
+          <PreviewBanner />
         </div>
+        </SiteSettingsProvider>
       </body>
     </html>
   )

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, isCoordinator } from './hooks'
 
 export const Submissions: CollectionConfig = {
   slug: 'submissions',
@@ -8,14 +9,17 @@ export const Submissions: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'fullName',
-    group: 'Volunteer Management',
-    defaultColumns: ['fullName', 'formType', 'email', 'phone', 'status', 'createdAt'],
+    group: 'Inbox',
+    defaultColumns: ['fullName', 'formType', 'email', 'status', 'createdAt'],
+    listSearchableFields: ['fullName', 'email', 'message'],
+    description: 'Messages from the contact, partner and enrolment forms.',
   },
   access: {
-    read: ({ req: { user } }) => Boolean(user),
-    create: () => true, // Public forms can submit
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    // The site's forms save through a server action, not through this API.
+    read: isCoordinator,
+    create: isCoordinator,
+    update: isCoordinator,
+    delete: isAdmin,
   },
   fields: [
     {
@@ -45,7 +49,6 @@ export const Submissions: CollectionConfig = {
     {
       name: 'phone',
       type: 'text',
-      required: true,
       label: 'Sender Phone',
     },
     {

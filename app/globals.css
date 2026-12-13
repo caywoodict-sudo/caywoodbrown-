@@ -599,3 +599,17 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Article body rendered from the CMS rich-text editor (blog posts). */
+.rich-text { color: rgb(23 52 33 / 0.9); font-size: 1.0625rem; line-height: 1.8; }
+.rich-text > * + * { margin-top: 1.25em; }
+.rich-text h2, .rich-text h3, .rich-text h4 { font-family: var(--font-serif, Georgia, serif); color: #173421; line-height: 1.25; margin-top: 2em; }
+.rich-text h2 { font-size: 1.75rem; }
+.rich-text h3 { font-size: 1.4rem; }
+.rich-text a { color: #00521a; text-decoration: underline; text-underline-offset: 3px; }
+.rich-text ul { list-style: disc; padding-left: 1.5em; }
+.rich-text ol { list-style: decimal; padding-left: 1.5em; }
+.rich-text li + li { margin-top: 0.4em; }
+.rich-text blockquote { border-left: 4px solid #00521a; padding-left: 1em; font-style: italic; color: rgb(23 52 33 / 0.8); }
+.rich-text img { border-radius: 1rem; max-width: 100%; height: auto; }
+.rich-text hr { border-color: rgb(0 82 26 / 0.15); }

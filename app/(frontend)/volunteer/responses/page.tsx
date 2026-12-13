@@ -22,7 +22,6 @@ import {
   ArrowLeft,
   RefreshCw,
   Lock,
-  KeyRound,
   LogOut,
   Save,
   Check
@@ -30,12 +29,17 @@ import {
 
 export default function VolunteerResponsesPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false)
-  const [passcode, setPasscode] = useState("")
   const [authError, setAuthError] = useState("")
+  const [hasChecked, setHasChecked] = useState(false)
   const [applications, setApplications] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
   const [filterStatus, setFilterStatus] = useState("all")
+  // The admin's "Open printable register" link passes ?status=<status>.
+  useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get("status")
+    if (status) setFilterStatus(status)
+  }, [])
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [updatingId, setUpdatingId] = useState<string | null>(null)
   const [updateSuccess, setUpdateSuccess] = useState<string | null>(null)
@@ -45,70 +49,45 @@ export default function VolunteerResponsesPage() {
   const [editDept, setEditDept] = useState<Record<string, string>>({})
   const [editRemarks, setEditRemarks] = useState<Record<string, string>>({})
 
-  // Check stored auth on mount
+  // Access uses the staff member's Payload CMS session (the payload-token cookie
+  // set when they sign in at /admin), which the API verifies server-side.
   useEffect(() => {
-    const savedCode = sessionStorage.getItem("cbf_admin_passcode")
-    if (savedCode) {
-      setPasscode(savedCode)
-      fetchApplications(savedCode)
-    }
+    fetchApplications()
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    setAuthError("")
-    if (!passcode) {
-      setAuthError("Please enter the administrator passcode.")
-      return
-    }
-    fetchApplications(passcode)
-  }
-
-  const handleLogout = () => {
-    sessionStorage.removeItem("cbf_admin_passcode")
-    setIsAuthenticated(false)
-    setPasscode("")
-    setApplications([])
-  }
-
-  const fetchApplications = async (authCode: string) => {
+  const fetchApplications = async () => {
     setIsLoading(true)
     setAuthError("")
     try {
-      const res = await fetch("/api/volunteers", {
-        headers: {
-          "x-admin-passcode": authCode,
-        },
-      })
-      if (res.ok) {
-        const data = await res.json()
-        if (data.docs) {
-          setApplications(data.docs)
-          setIsAuthenticated(true)
-          sessionStorage.setItem("cbf_admin_passcode", authCode)
-        }
+      const res = await fetch("/api/site/volunteers", { credentials: "same-origin" })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.docs) {
+        setApplications(data.docs)
+        setIsAuthenticated(true)
       } else {
-        const errData = await res.json()
-        setAuthError(errData.error || "Incorrect administrator passcode.")
+        if (res.status !== 401) {
+          setAuthError(data.error || "Unable to load volunteer records. Please try again.")
+        }
         setIsAuthenticated(false)
       }
     } catch (err) {
       console.warn("Failed to fetch applications:", err)
-      setAuthError("Unable to connect to database. Please try again.")
+      setAuthError("Unable to connect to the server. Please try again.")
       setIsAuthenticated(false)
     } finally {
       setIsLoading(false)
+      setHasChecked(true)
     }
   }
 
   const handleQuickUpdate = async (docId: string) => {
     setUpdatingId(docId)
     try {
-      const res = await fetch("/api/volunteers", {
+      const res = await fetch("/api/site/volunteers", {
         method: "PATCH",
+        credentials: "same-origin",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-passcode": passcode,
         },
         body: JSON.stringify({
           id: docId,
@@ -120,7 +99,7 @@ export default function VolunteerResponsesPage() {
       if (res.ok) {
         setUpdateSuccess(docId)
         setTimeout(() => setUpdateSuccess(null), 3000)
-        fetchApplications(passcode)
+        fetchApplications()
       }
     } catch (err) {
       console.error("Failed to update status:", err)
@@ -140,7 +119,7 @@ export default function VolunteerResponsesPage() {
     return matchesSearch && matchesStatus
   })
 
-  // ─── ADMIN PASSCODE VERIFICATION GATE ───
+  // ─── CMS SESSION GATE ───
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#0f2316] text-[#faf7f0] flex flex-col justify-center items-center px-4 py-16 relative overflow-hidden">
@@ -160,62 +139,46 @@ export default function VolunteerResponsesPage() {
               Volunteer Applications Gate
             </h1>
             <p className="mt-2 text-xs text-[#faf7f0]/70 leading-relaxed">
-              This portal contains confidential personal data and passport photo records. Authorized administrator passcode required.
+              This portal contains confidential personal data and passport photo records. Sign in to the CMS with an administrator or coordinator account to continue.
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#c7ed9f] mb-1.5">
-                Staff / Admin Passcode
-              </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter administrator passcode"
-                  className="w-full px-4 py-3 bg-[#0f2316] border border-white/15 rounded-xl text-white placeholder-white/40 focus:border-[#c7ed9f] focus:outline-none text-sm transition-all"
-                  autoFocus
-                />
-                <KeyRound className="absolute right-3.5 top-3.5 h-4 w-4 text-white/40 pointer-events-none" />
-              </div>
+          {authError && (
+            <div role="alert" className="mb-4 p-3 rounded-lg bg-red-900/40 border border-red-500/30 text-xs text-red-200">
+              {authError}
             </div>
+          )}
 
-            {authError && (
-              <div className="p-3 rounded-lg bg-red-900/40 border border-red-500/30 text-xs text-red-200">
-                {authError}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3 px-4 rounded-xl bg-[#c7ed9f] text-[#173421] font-bold text-sm uppercase tracking-wider hover:bg-white transition-all shadow-md flex items-center justify-center gap-2"
-            >
-              {isLoading ? (
-                <>
-                  <RefreshCw className="h-4 w-4 animate-spin" />
-                  <span>Verifying Credentials...</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>Unlock Registry Portal</span>
-                </>
-              )}
-            </button>
-          </form>
+          {!hasChecked || isLoading ? (
+            <p className="flex items-center justify-center gap-2 py-3 text-sm text-[#faf7f0]/80">
+              <RefreshCw className="h-4 w-4 animate-spin" />
+              <span>Checking your session…</span>
+            </p>
+          ) : (
+            <div className="space-y-3">
+              <a
+                href="/admin/login?redirect=%2Fvolunteer%2Fresponses"
+                className="w-full py-3 px-4 rounded-xl bg-[#c7ed9f] text-[#173421] font-bold text-sm uppercase tracking-wider hover:bg-white transition-all shadow-md flex items-center justify-center gap-2"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span>Sign in to the CMS</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => fetchApplications()}
+                className="w-full py-2.5 px-4 rounded-xl border border-white/15 text-xs font-semibold uppercase tracking-wider text-[#faf7f0]/80 hover:bg-white/5 transition-colors"
+              >
+                I&apos;ve signed in — check again
+              </button>
+            </div>
+          )}
 
           <div className="mt-8 pt-6 border-t border-white/10 text-center space-y-3">
-            <p className="text-xs text-[#faf7f0]/60">
-              Are you a Payload CMS Administrator?
-            </p>
             <Link
               href="/admin/collections/volunteers"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f6ce40] hover:text-white transition-colors"
             >
-              <span>Access via Payload CMS Admin Panel (/admin)</span>
+              <span>Open the volunteers list in the CMS (/admin)</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -260,21 +223,21 @@ export default function VolunteerResponsesPage() {
               <span>Open in Payload CMS</span>
             </Link>
             <button
-              onClick={() => fetchApplications(passcode)}
+              onClick={() => fetchApplications()}
               disabled={isLoading}
               className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#faf7f0] transition-colors"
               title="Refresh submissions"
             >
               <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
             </button>
-            <button
-              onClick={handleLogout}
+            <a
+              href="/admin/logout"
               className="px-3 py-2 rounded-lg bg-red-900/30 hover:bg-red-800/50 text-red-300 text-xs font-semibold transition-colors flex items-center gap-1.5"
-              title="Lock portal and sign out"
+              title="Sign out of the CMS"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Lock Portal</span>
-            </button>
+              <span className="hidden sm:inline">Sign Out</span>
+            </a>
           </div>
         </div>
       </header>

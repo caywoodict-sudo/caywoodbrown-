@@ -4,6 +4,8 @@ import React, { useState } from "react"
 import Link from "next/link"
 import { ChevronDown, ChevronUp, Search, MessageSquare, Heart, ArrowRight, HelpCircle, Mail, Phone } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { useSiteSettings } from "@/components/site-settings-provider"
+import { formatNigerianPhone } from "@/lib/site-settings"
 
 const faqCategories = [
   {
@@ -65,7 +67,7 @@ const faqCategories = [
       {
         id: "how-to-give",
         question: "How can individuals or corporate donors contribute?",
-        answer: "Donations can be made by direct bank transfer to our verified non-profit account: Union Bank, Account Name: CAYWOOD BROWN FOUNDATION, Account Number: 0056692414. For receipt confirmation or wire inquiries, please email caywoodbrowndocs@gmail.com or call (+234) 803 881 7059."
+        answer: "Donations can be made by direct bank transfer to our verified non-profit account: {{bankName}}, Account Name: {{accountName}}, Account Number: {{accountNumber}}. For receipt confirmation or wire inquiries, please email {{email}} or call {{phone}}."
       },
       {
         id: "where-money-goes",
@@ -86,7 +88,7 @@ const faqCategories = [
       {
         id: "how-volunteer",
         question: "How can I volunteer or mentor students at the foundation?",
-        answer: "We welcome software engineers, musicians, producers, healthcare workers, and career coaches. You can apply via our Volunteerism page or directly email our team at caywoodbrowndocs@gmail.com with your CV and area of interest."
+        answer: "We welcome software engineers, musicians, producers, healthcare workers, and career coaches. You can apply via our Volunteerism page or directly email our team at {{email}} with your CV and area of interest."
       },
       {
         id: "remote-mentoring",
@@ -119,6 +121,21 @@ const faqCategories = [
 ]
 
 export default function FAQPage() {
+  const settings = useSiteSettings()
+  const phone = formatNigerianPhone(settings.officialPhone)
+  // Answers containing {{placeholders}} are filled from the CMS Site Settings.
+  const tokens: Record<string, string> = {
+    bankName: settings.bankName,
+    accountName: settings.accountName,
+    accountNumber: settings.accountNumber,
+    email: settings.officialEmail,
+    phone: phone.display,
+  }
+  const fill = (text: string) => text.replace(/\{\{(\w+)\}\}/g, (match, key) => tokens[key] ?? match)
+  const categories = faqCategories.map((cat) => ({
+    ...cat,
+    questions: cat.questions.map((q) => ({ ...q, answer: fill(q.answer) })),
+  }))
   const [searchQuery, setSearchQuery] = useState("")
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({
     "mission-cbf": true,
@@ -130,7 +147,7 @@ export default function FAQPage() {
   }
 
   // Filter questions based on search query
-  const filteredCategories = faqCategories.map(cat => {
+  const filteredCategories = categories.map(cat => {
     const filteredQuestions = cat.questions.filter(q => 
       q.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
       q.answer.toLowerCase().includes(searchQuery.toLowerCase())
@@ -248,7 +265,7 @@ export default function FAQPage() {
               <span>Contact Support</span>
             </Link>
             <a
-              href="mailto:caywoodbrowndocs@gmail.com"
+              href={`mailto:${settings.officialEmail}`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#00521a]/30 text-[#00521a] text-xs font-bold uppercase tracking-wider hover:bg-[#00521a] hover:text-white transition-colors"
             >
               <span>Email Our Directors</span>

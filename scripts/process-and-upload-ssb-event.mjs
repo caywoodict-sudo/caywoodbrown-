@@ -13,8 +13,8 @@ const photosJsonPath = path.join(rootDir, 'lib', 'ssb-event-photos.json')
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'oudx4ztm',
-  api_key: process.env.CLOUDINARY_API_KEY || '999426434255721',
-  api_secret: process.env.CLOUDINARY_API_SECRET || 'R7XDqe3ruZf4S9iThQ_Dp0C69bw',
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
   secure: true,
 })
 

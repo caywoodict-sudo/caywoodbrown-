@@ -2,7 +2,7 @@
 const { Pool } = require(path.resolve(__dirname, '../node_modules/.pnpm/pg@8.20.0/node_modules/pg'));
 
 const pool = new Pool({
-  connectionString: 'postgresql://neondb_owner:npg_ZHkfXNM4jys2@ep-mute-math-b4n1z651-pooler.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require',
+  connectionString: process.env.DATABASE_URI || process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 
