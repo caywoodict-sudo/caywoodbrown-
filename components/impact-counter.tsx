@@ -23,18 +23,27 @@ export default function ImpactCounter({ label, endValue, suffix = "", duration =
   useEffect(() => {
     if (!inView) return
 
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(endValue)
+      return
+    }
+
+    startTime.current = null
+
     const animate = (timestamp: number) => {
       if (!startTime.current) startTime.current = timestamp
       const progress = timestamp - startTime.current
 
+      if (progress >= duration) {
+        setCount(endValue)
+        return
+      }
+
       const percentage = Math.min(progress / duration, 1)
       const easedPercentage = easeOutQuart(percentage)
 
-      setCount(Math.floor(easedPercentage * endValue))
-
-      if (progress < duration) {
-        animationFrameId.current = requestAnimationFrame(animate)
-      }
+      setCount(Math.round(easedPercentage * endValue))
+      animationFrameId.current = requestAnimationFrame(animate)
     }
 
     animationFrameId.current = requestAnimationFrame(animate)

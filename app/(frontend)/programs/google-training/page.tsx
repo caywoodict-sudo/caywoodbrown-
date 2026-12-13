@@ -103,7 +103,7 @@ export default function GoogleTrainingPage() {
       </section>
 
       {/* ─── 2. PARTNERSHIP IMPACT METRICS ─── */}
-      <section className="w-full bg-[#12291b] text-[#f7f2e7] py-12 border-y border-white/10">
+      <section className="w-full bg-[#10271b] text-[#f7f2e7] py-12 border-y border-white/10">
         <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>

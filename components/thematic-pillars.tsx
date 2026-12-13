@@ -10,14 +10,16 @@ const pillars = [
     id: "healthcare",
     title: "Healthcare Development",
     shortTitle: "Healthcare",
+    mobileTitle: "Healthcare",
     icon: HeartPulse,
     tagline: "Preventive Care & Health Access",
     stat: "15,000+",
     statLabel: "People Reached",
     accentColor: "#c7ed9f",
     badgeBg: "bg-[#c7ed9f] text-[#173421]",
-    pillBg: "bg-[#c7ed9f]/20 text-[#c7ed9f]",
+    pillBg: "bg-[#173421]/90 text-[#c7ed9f] border border-[#c7ed9f]/25",
     image: "/images/events/impa-volunteers.jpg",
+    imagePosition: "object-top",
     alt: "Medical outreach and community health volunteers at Caywood Brown Foundation",
     description: "Strengthening community healthcare systems through adolescent wellness assemblies, routine childhood immunization drives, and compassionate substance recovery support.",
     programs: [
@@ -38,14 +40,16 @@ const pillars = [
     id: "education",
     title: "Education & Human Development",
     shortTitle: "Education",
+    mobileTitle: "Education",
     icon: GraduationCap,
     tagline: "Digital Literacy & Youth Leadership",
     stat: "3,000+",
     statLabel: "Students Certified",
     accentColor: "#f6ce40",
     badgeBg: "bg-[#f6ce40] text-[#173421]",
-    pillBg: "bg-[#f6ce40]/20 text-[#f6ce40]",
+    pillBg: "bg-[#173421]/90 text-[#f6ce40] border border-[#f6ce40]/25",
     image: "/images/programs/computer-lab.jpg",
+    imagePosition: "object-center",
     alt: "Students learning computer applications in Port Harcourt",
     description: "Bridging the digital divide and championing education through tuition-free computer labs, girl-child retention scholarships, and leadership development programs.",
     programs: [
@@ -66,14 +70,16 @@ const pillars = [
     id: "economic",
     title: "SMEs & Economic Empowerment",
     shortTitle: "SMEs & Economy",
+    mobileTitle: "Economy",
     icon: Briefcase,
     tagline: "Vocational Skills & Employment",
     stat: "80%",
     statLabel: "Job Retention Rate",
     accentColor: "#f5a246",
     badgeBg: "bg-[#f5a246] text-[#173421]",
-    pillBg: "bg-[#f5a246]/20 text-[#f5a246]",
+    pillBg: "bg-[#173421]/90 text-[#f5a246] border border-[#f5a246]/25",
     image: "/images/programs/volunteer-academy.jpg",
+    imagePosition: "object-top",
     alt: "Graduates participating in the Caywood Brown corporate internship academy",
     description: "Equipping young adults for economic self-reliance through 6-month corporate internships, creative arts & music studio training, and micro-enterprise incubation.",
     programs: [
@@ -130,7 +136,7 @@ export default function ThematicPillars() {
         {/* ─── MOBILE VIEW (< 1024px): COMPACT INTERACTIVE TABS (ZERO LONG SCROLL) ─── */}
         <div className="lg:hidden">
           {/* Segmented Pill Navigation */}
-          <div className="flex rounded-xl bg-[#0f2316] p-1.5 border border-white/10 gap-1.5 mb-6 overflow-x-auto scrollbar-none">
+          <div className="grid grid-cols-3 rounded-xl bg-[#0f2316] p-1.5 border border-white/10 gap-1.5 mb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon
               const isActive = activeTab === idx
@@ -138,15 +144,16 @@ export default function ThematicPillars() {
                 <button
                   key={pillar.id}
                   onClick={() => setActiveTab(idx)}
-                  className={`flex-1 min-w-[110px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                  className={`py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all ${
                     isActive
                       ? `${pillar.badgeBg} shadow-md`
-                      : "text-[#faf7f0]/70 hover:text-white hover:bg-white/5"
+                      : "text-[#faf7f0]/80 hover:text-white hover:bg-white/5"
                   }`}
                   aria-pressed={isActive}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{pillar.shortTitle}</span>
+                  <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                  <span className="whitespace-nowrap sm:hidden">{pillar.mobileTitle}</span>
+                  <span className="whitespace-nowrap hidden sm:inline">{pillar.shortTitle}</span>
                 </button>
               )
             })}
@@ -160,18 +167,18 @@ export default function ThematicPillars() {
                 src={currentPillar.image}
                 alt={currentPillar.alt}
                 fill
-                className="object-cover"
+                className={`object-cover ${currentPillar.imagePosition}`}
                 sizes="(max-width: 1024px) 100vw, 400px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#12281a] via-[#12281a]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12281a] via-[#12281a]/55 to-black/35" />
               
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full ${currentPillar.pillBg} backdrop-blur-md`}>
+              <div className="absolute top-3.5 left-3.5 right-3.5 flex items-start justify-between gap-2">
+                <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full ${currentPillar.pillBg} backdrop-blur-md shadow-md`}>
                   {currentPillar.tagline}
                 </span>
-                <div className="bg-black/60 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-right">
+                <div className="bg-[#173421]/90 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full text-right shrink-0 shadow-md">
                   <span className="text-xs font-bold text-white block leading-none">{currentPillar.stat}</span>
-                  <span className="text-[9px] uppercase tracking-wider text-white/70 block">{currentPillar.statLabel}</span>
+                  <span className="text-[9px] uppercase tracking-wider text-white/80 block">{currentPillar.statLabel}</span>
                 </div>
               </div>
 
@@ -242,16 +249,16 @@ export default function ThematicPillars() {
                       src={pillar.image}
                       alt={pillar.alt}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`object-cover ${pillar.imagePosition} transition-transform duration-500 group-hover:scale-105`}
                       sizes="33vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#12281a] via-[#12281a]/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#12281a] via-[#12281a]/50 to-black/35" />
 
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full ${pillar.pillBg} backdrop-blur-md`}>
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full ${pillar.pillBg} backdrop-blur-md shadow-md`}>
                         {pillar.tagline}
                       </span>
-                      <div className="bg-black/60 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-right">
+                      <div className="bg-[#173421]/90 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full text-right shrink-0 shadow-md">
                         <span className="text-xs font-bold text-white leading-none">{pillar.stat}</span>
                       </div>
                     </div>

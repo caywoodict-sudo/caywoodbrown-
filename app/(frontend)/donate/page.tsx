@@ -14,7 +14,7 @@ const programmes = [
   {
     title: "Creative learning",
     description: "Music and creative opportunities that help young people develop their talents.",
-    image: "/images/programs/women-empowerment.png",
+    image: "/images/programs/volunteer-academy.jpg",
   },
   {
     title: "Community support",
@@ -32,17 +32,34 @@ export default async function DonatePage() {
     <div className="home-page min-h-screen">
       <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
         <HeroFoliage />
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <p className="home-label mb-4 text-[#c7ed9f]">Support our work</p>
-          <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-medium leading-[1.08] tracking-tight">
-            Help young people build <span className="text-[#f6ce40]">brighter futures.</span>
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
-            Your support helps Caywood Brown Foundation deliver education, creative learning, and community programmes across the Niger Delta.
-          </p>
-          <a href="#donate-now" className="home-button home-button-flame mt-9 inline-flex items-center gap-2">
-            How to give <ArrowRight className="h-4 w-4" />
-          </a>
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="home-label mb-4 text-[#c7ed9f]">Support our work</p>
+              <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-medium leading-[1.08] tracking-tight">
+                Help young people build <span className="text-[#f6ce40]">brighter futures.</span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
+                Your support helps Caywood Brown Foundation deliver education, creative learning, and community programmes across the Niger Delta.
+              </p>
+              <a href="#donate-now" className="home-button home-button-flame mt-9 inline-flex items-center gap-2">
+                How to give <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+            <div className="hidden lg:block lg:col-span-5">
+              <div className="relative aspect-[4/5] w-full max-w-md ml-auto rounded-t-[48%] rounded-b-2xl overflow-hidden shadow-2xl border-2 border-white/15 bg-[#10271b]">
+                <Image
+                  src="/images/gallery/workshop-3.jpg"
+                  alt="Community health outreach and youth support led by Caywood Brown Foundation"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 0px, 440px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#173421]/60 via-transparent to-transparent" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -52,7 +69,7 @@ export default async function DonatePage() {
           {programmes.map((programme) => (
             <article key={programme.title} className="overflow-hidden rounded-3xl bg-white shadow-sm">
               <div className="relative aspect-[4/3]">
-                <Image src={programme.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+                <Image src={programme.image} alt={programme.title} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
               </div>
               <div className="p-7">
                 <h3 className="font-serif text-2xl text-[#00521a]">{programme.title}</h3>

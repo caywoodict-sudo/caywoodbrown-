@@ -7,6 +7,7 @@ import { Calendar, MapPin, ArrowRight, Heart, Users, ShieldCheck, Filter, Sparkl
 import HeroFoliage from "@/components/hero-foliage"
 import { useSiteSettings } from "@/components/site-settings-provider"
 import { formatNigerianPhone } from "@/lib/site-settings"
+import { TextWithNgFlag } from "@/components/ng-flag"
 
 interface FoundationEvent {
   id: string
@@ -56,7 +57,7 @@ const verifiedEvents: FoundationEvent[] = [
   },
   {
     id: "ssb-tax-breakfast-technical-session",
-    title: "SSB Tax Breakfast: Technical Session Recap",
+    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION",
     subtitle: "Sugar-Sweetened Beverages Legislation, Domestic Health Financing & NCD Prevention",
     category: "Public Health Policy & Advocacy",
     date: "September 2026",
@@ -185,23 +186,25 @@ export default function EventsPage() {
   const [isFromDb, setIsFromDb] = useState(false)
 
   useEffect(() => {
-    let active = true
+    const controller = new AbortController()
     async function loadDbEvents() {
       try {
-        const res = await fetch('/api/site/events')
+        const res = await fetch('/api/site/events', { signal: controller.signal })
         if (res.ok) {
           const data = await res.json()
-          if (active && data.docs && data.docs.length > 0) {
+          if (!controller.signal.aborted && data.docs && data.docs.length > 0) {
             setEventsList(data.docs)
             setIsFromDb(true)
           }
         }
-      } catch (e) {
-        console.warn('Events fallback used:', e)
+      } catch (e: any) {
+        if (e?.name !== "AbortError") {
+          console.warn('Events fallback used:', e)
+        }
       }
     }
     loadDbEvents()
-    return () => { active = false }
+    return () => controller.abort()
   }, [])
 
   const spotlight = eventsList.find((e) => e.isHeroSpotlight) || eventsList[0]
@@ -224,7 +227,7 @@ export default function EventsPage() {
             Explore our signature field operations — from statewide polio and childhood immunization drives under the IMPA campaign, to crisis relief for displaced families and annual holiday community celebrations.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="#impa-spotlight"
               className="home-button home-button-gold inline-flex items-center gap-2"
@@ -234,9 +237,9 @@ export default function EventsPage() {
             </Link>
             <Link
               href="/volunteer"
-              className="home-button home-button-light-outline inline-flex items-center gap-2"
+              className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#c7ed9f] hover:text-white underline-offset-4 hover:underline transition-colors"
             >
-              <Users className="h-4 w-4 text-[#c7ed9f]" />
+              <Users className="h-4 w-4 shrink-0" />
               <span>Sign Up as Event Volunteer</span>
             </Link>
           </div>
@@ -256,10 +259,10 @@ export default function EventsPage() {
                     src={spotlight.image}
                     alt={spotlight.title}
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                     priority
                   />
-                  <div className="absolute top-3 left-3 bg-[#00521a] text-[#c7ed9f] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border border-[#c7ed9f]/30">
+                  <div className="absolute top-3 left-3 bg-[#173421]/90 text-[#c7ed9f] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border border-[#c7ed9f]/30">
                     {spotlight.badgeText}
                   </div>
                 </div>
@@ -269,12 +272,16 @@ export default function EventsPage() {
                   <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-white/10 hidden sm:block">
                     <Image
                       src={spotlight.secondaryImage}
-                      alt="IMPA Volunteers in action"
+                      alt={`${spotlight.title} — venue and field highlights`}
                       fill
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
-                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-xs text-[#faf7f0]/90">
-                      Caywood Brown Foundation volunteer mobilization for IMPA campaign
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-xs text-[#faf7f0]/95">
+                      {spotlight.id === "national-convergence-health-financing-reform"
+                        ? "Official plenary venue and backdrop at Banquet Hall, Onomo Allure Abuja"
+                        : spotlight.id === "ssb-tax-breakfast-technical-session"
+                        ? "Legislative deliberations at AATC Onomo Allure Hotels, Abuja"
+                        : "Caywood Brown Foundation volunteer mobilization for IMPA campaign"}
                     </div>
                   </div>
                 )}
@@ -288,7 +295,7 @@ export default function EventsPage() {
                 </div>
 
                 <h2 className="font-serif text-3xl sm:text-4xl text-[#faf7f0] font-medium leading-[1.18]">
-                  {spotlight.title}
+                  <TextWithNgFlag text={spotlight.title} />
                 </h2>
 
                 {spotlight.subtitle && (
@@ -343,7 +350,7 @@ export default function EventsPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap gap-3 pt-3">
+                <div className="flex flex-wrap items-center gap-4 pt-3">
                   {spotlight.id === "national-convergence-health-financing-reform" ? (
                     <>
                       <Link
@@ -355,9 +362,9 @@ export default function EventsPage() {
                       </Link>
                       <Link
                         href="/partner"
-                        className="home-button home-button-light-outline inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#c7ed9f] hover:text-white underline-offset-4 hover:underline transition-colors"
                       >
-                        <ShieldCheck className="w-4 h-4 text-[#c7ed9f]" />
+                        <ShieldCheck className="w-4 h-4 shrink-0" />
                         <span>Partner with Policy Desk</span>
                       </Link>
                     </>
@@ -372,9 +379,9 @@ export default function EventsPage() {
                       </Link>
                       <Link
                         href="/partner"
-                        className="home-button home-button-light-outline inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#c7ed9f] hover:text-white underline-offset-4 hover:underline transition-colors"
                       >
-                        <ShieldCheck className="w-4 h-4 text-[#c7ed9f]" />
+                        <ShieldCheck className="w-4 h-4 shrink-0" />
                         <span>Partner with Us</span>
                       </Link>
                     </>
@@ -389,9 +396,9 @@ export default function EventsPage() {
                       </Link>
                       <Link
                         href="/donate"
-                        className="home-button home-button-light-outline inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#c7ed9f] hover:text-white underline-offset-4 hover:underline transition-colors"
                       >
-                        <Heart className="w-4 h-4 text-[#f6ce40]" />
+                        <Heart className="w-4 h-4 shrink-0" />
                         <span>Sponsor Vaccines</span>
                       </Link>
                     </>
@@ -454,7 +461,7 @@ export default function EventsPage() {
                       src={evt.image}
                       alt={evt.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-4 left-4 bg-[#00521a] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
                       {evt.badgeText}
@@ -472,7 +479,7 @@ export default function EventsPage() {
                     </div>
 
                     <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#173421] leading-snug group-hover:text-[#00521a] transition-colors">
-                      {evt.title}
+                      <TextWithNgFlag text={evt.title} />
                     </h3>
 
                     {evt.subtitle && (
@@ -559,7 +566,7 @@ export default function EventsPage() {
           <p className="text-sm sm:text-base text-[#faf7f0]/80 leading-relaxed">
             Our outreaches are carried out in full compliance with National Primary Health Care Development Agency guidelines, in close alignment with the Senate Committee on Health, Gavi, and local community leadership.
           </p>
-          <div className="pt-4 flex flex-wrap justify-center gap-4">
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/partner"
               className="home-button home-button-gold inline-flex items-center gap-2"
@@ -569,9 +576,9 @@ export default function EventsPage() {
             </Link>
             <a
               href={`tel:${phone.tel}`}
-              className="home-button home-button-light-outline inline-flex items-center gap-2"
+              className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#c7ed9f] hover:text-white underline-offset-4 hover:underline transition-colors"
             >
-              <Phone className="h-4 w-4 text-[#c7ed9f]" />
+              <Phone className="h-4 w-4 shrink-0" />
               <span>Inquiries: {phone.display}</span>
             </a>
           </div>

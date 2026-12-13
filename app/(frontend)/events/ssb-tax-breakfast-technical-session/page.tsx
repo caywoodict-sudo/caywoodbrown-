@@ -23,6 +23,7 @@ import {
   Scale
 } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { NgFlag } from "@/components/ng-flag"
 import photosData from "@/lib/ssb-event-photos.json"
 
 interface PhotoItem {
@@ -87,7 +88,7 @@ export default function SSBEventRecapPage() {
           <p className="home-label mb-4 text-[#c7ed9f]">Official Event Recap · September 2026</p>
 
           <h1 className="font-serif text-[clamp(2.3rem,4.5vw,4.4rem)] font-medium leading-[1.12] text-[#faf7f0] max-w-4xl">
-            SSB tax breakfast: <span className="text-[#f6ce40]">technical session recap</span>
+            EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION <NgFlag className="ml-1.5" />
           </h1>
 
           <p className="mt-4 text-base sm:text-xl text-[#f6ce40] font-semibold max-w-3xl leading-relaxed">

@@ -45,7 +45,7 @@ const fallbackEvents = [
   {
     id: "ssb-tax-breakfast-technical-session",
     slug: "ssb-tax-breakfast-technical-session",
-    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION 🇳🇬",
+    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION",
     subtitle: "Advancing Public-Health Approaches to SSB Taxation & Sustainable Domestic Health Financing",
     category: "Public Health Policy & Advocacy",
     date: "September 2026",

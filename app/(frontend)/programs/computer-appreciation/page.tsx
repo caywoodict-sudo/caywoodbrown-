@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import HeroFoliage from "@/components/hero-foliage"
 import {
@@ -115,36 +116,52 @@ export default function ComputerAppreciationPage() {
 
   return (
     <div className="home-page min-h-screen">
-      {/* ─── 1. HERO SECTION (Farm Africa Forest Green #00521a) ─── */}
+      {/* ─── 1. HERO SECTION ─── */}
       <section className="relative overflow-hidden bg-[#12291b] px-6 pb-24 pt-36 text-[#f7f2e7] sm:px-8 sm:pb-32">
         <HeroFoliage />
 
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <div className="max-w-3xl space-y-6">
-            <p className="home-label mb-4 inline-flex items-center gap-2 text-[#c7ed9f]">
-              <Laptop className="w-4 h-4 text-[#f6ce40]" />
-              <span>Digital Inclusion &bull; Foundation Program</span>
-            </p>
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-6 lg:col-span-7">
+              <p className="home-label mb-4 inline-flex items-center gap-2 text-[#c7ed9f]">
+                  <Laptop className="w-4 h-4 text-[#f6ce40]" />
+                  <span>Digital Inclusion &bull; Foundation Program</span>
+                </p>
 
-            <h1 className="max-w-3xl font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.08] tracking-tight text-white">
-              Computer Appreciation <br />
-              <span className="text-[#f6ce40]">Program</span>
-            </h1>
+                <h1 className="max-w-3xl font-serif text-[clamp(2.4rem,4.5vw,4.2rem)] font-medium leading-[1.08] tracking-tight text-white">
+                  Computer Appreciation <br />
+                  <span className="text-[#f6ce40]">Program</span>
+                </h1>
 
-            <p className="max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
-              We believe digital literacy is the new baseline for opportunity. Free, beginner-friendly training equipping young people with the essential computing skills, office software competence, and confidence needed for entry-level roles and the digital economy.
-            </p>
+                <p className="max-w-2xl text-lg leading-relaxed text-[#f7f2e7]/85">
+                  We believe digital literacy is the new baseline for opportunity. Free, beginner-friendly training equipping young people with the essential computing skills, office software competence, and confidence needed for entry-level roles and the digital economy.
+                </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link href="#modules" className="home-button home-button-flame">Explore Core Skills</Link>
-              <Link href="/volunteer" className="home-button home-button-light-outline">Volunteer as Tutor</Link>
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <Link href="#modules" className="home-button home-button-flame">Explore Core Skills</Link>
+                  <Link href="/volunteer" className="home-button home-button-light-outline">Volunteer as Tutor</Link>
+              </div>
+            </div>
+
+            <div className="hidden lg:block lg:col-span-5">
+              <div className="relative aspect-[4/5] w-full max-w-md ml-auto rounded-t-[48%] rounded-b-2xl overflow-hidden shadow-2xl border-2 border-white/15 bg-[#10271b]">
+                <Image
+                  src="/images/programs/computer-lab.jpg"
+                  alt="Students learning hands-on computer skills in the Caywood Brown Foundation digital lab"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 0px, 440px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#173421]/60 via-transparent to-transparent" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. KEY PROGRAM IMPACT METRICS ─── */}
-      <section className="w-full bg-[#12291b] text-white py-12 border-b border-[#c7ed9f]/20">
+      <section className="w-full bg-[#10271b] text-white py-12 border-b border-[#c7ed9f]/20">
         <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
@@ -283,7 +300,7 @@ export default function ComputerAppreciationPage() {
                       <div className="w-12 h-12 rounded-xl bg-[#00521a] text-[#f6ce40] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#f47e28] bg-[#f47e28]/10 px-3 py-1 rounded-full uppercase">
+                      <span className="text-xs font-bold tracking-wider bg-[#fde3cf] text-[#9a3f0b] px-3 py-1 rounded-full uppercase">
                         {m.badge}
                       </span>
                     </div>
@@ -313,7 +330,7 @@ export default function ComputerAppreciationPage() {
       </section>
 
       {/* ─── 5. CALL TO ACTION PRE-FOOTER ─── */}
-      <section className="w-full py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
+      <section className="w-full py-20 bg-[#173421] text-white text-center relative overflow-hidden">
         <BotanicalGraphic
           variant="sprouts"
           color="#f6ce40"

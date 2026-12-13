@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import HeroNarrative from "@/components/hero-narrative"
+import DynamicImpactStrip from "@/components/dynamic-impact-strip"
 import ThematicPillars from "@/components/thematic-pillars"
 import FeaturedEvents from "@/components/featured-events"
 import PartnersMarquee from "@/components/partners-marquee"
@@ -16,29 +17,8 @@ export default async function Home() {
     <div className="home-page">
       <HeroNarrative />
 
-      {/* ─── IMPACT STATISTICS (FROM OFFICIAL DATABASE) ─── */}
-      <section className="bg-[#173421] text-[#faf7f0] py-14 px-6 border-y border-[#c7ed9f]/20" aria-label="Key Impact Statistics">
-        <div className="home-shell">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f6ce40] block">15,000+</span>
-              <p className="text-xs sm:text-sm uppercase tracking-wider text-[#c7ed9f]/90 font-medium">People Helped</p>
-            </div>
-            <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f6ce40] block">48</span>
-              <p className="text-xs sm:text-sm uppercase tracking-wider text-[#c7ed9f]/90 font-medium">Communities Served</p>
-            </div>
-            <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f6ce40] block">19+</span>
-              <p className="text-xs sm:text-sm uppercase tracking-wider text-[#c7ed9f]/90 font-medium">Years of Service (Since 2006)</p>
-            </div>
-            <div className="space-y-1">
-              <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f6ce40] block">3,000+</span>
-              <p className="text-xs sm:text-sm uppercase tracking-wider text-[#c7ed9f]/90 font-medium">Students Certified</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ─── DYNAMIC COUNT-UP IMPACT STATISTICS ─── */}
+      <DynamicImpactStrip />
 
       {/* ─── THEMATIC PILLARS ─── */}
       <ThematicPillars />

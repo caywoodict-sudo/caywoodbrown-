@@ -56,7 +56,7 @@ const eventDetails: Record<string, EventData> = {
     ],
   },
   "ssb-tax-breakfast-technical-session": {
-    title: "SSB Tax Breakfast: Technical Session Recap",
+    title: "EVENT RECAP | SSB TAX BREAKFAST TECHNICAL SESSION",
     subtitle: "Sugar-Sweetened Beverages Legislation, Domestic Health Financing & NCD Prevention",
     category: "Public Health Policy & Advocacy",
     date: "September 2026",

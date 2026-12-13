@@ -125,7 +125,7 @@ export default function YouthRehabilitationPage() {
       </section>
 
       {/* ─── 2. IMPACT BANNER ─── */}
-      <section className="w-full bg-[#12291b] text-white py-12 border-b border-[#c7ed9f]/20">
+      <section className="w-full bg-[#10271b] text-white py-12 border-b border-[#c7ed9f]/20">
         <div className="home-shell">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-1">
@@ -267,7 +267,7 @@ export default function YouthRehabilitationPage() {
                       <div className="w-12 h-12 rounded-xl bg-[#00521a] text-[#f6ce40] flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold tracking-wider text-[#f47e28] bg-[#f47e28]/10 px-3 py-1 rounded-full uppercase">
+                      <span className="text-xs font-bold tracking-wider bg-[#fde3cf] text-[#9a3f0b] px-3 py-1 rounded-full uppercase">
                         {c.badge}
                       </span>
                     </div>
@@ -297,7 +297,7 @@ export default function YouthRehabilitationPage() {
       </section>
 
       {/* ─── 5. CALL TO ACTION ─── */}
-      <section className="w-full py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
+      <section className="w-full py-20 bg-[#173421] text-white text-center relative overflow-hidden">
         <BotanicalGraphic
           variant="sprouts"
           color="#f6ce40"

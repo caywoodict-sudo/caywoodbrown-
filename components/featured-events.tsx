@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowUpRight, ArrowRight, Video, Play } from "lucide-react"
+import { TextWithNgFlag } from "@/components/ng-flag"
 
 const defaultOutreaches = [
   {
@@ -38,13 +39,13 @@ export default function FeaturedEvents() {
   const [outreaches, setOutreaches] = useState(defaultOutreaches)
 
   useEffect(() => {
-    let active = true
+    const controller = new AbortController()
     async function loadDbEvents() {
       try {
-        const res = await fetch("/api/site/events")
+        const res = await fetch("/api/site/events", { signal: controller.signal })
         if (res.ok) {
           const data = await res.json()
-          if (active && data.docs && data.docs.length > 0) {
+          if (!controller.signal.aborted && data.docs && data.docs.length > 0) {
             const lead = data.docs.find((d: any) => d.slug === "national-convergence-health-financing-reform") || data.docs.find((d: any) => d.isHeroSpotlight) || data.docs[0]
             if (lead) {
               setSpotlight({
@@ -73,12 +74,14 @@ export default function FeaturedEvents() {
             }
           }
         }
-      } catch (err) {
-        console.warn("Featured events fallback used:", err)
+      } catch (err: any) {
+        if (err?.name !== "AbortError") {
+          console.warn("Featured events fallback used:", err)
+        }
       }
     }
     loadDbEvents()
-    return () => { active = false }
+    return () => controller.abort()
   }, [])
 
   const spotlightHref = spotlight.slug === "national-convergence-health-financing-reform"
@@ -101,7 +104,7 @@ export default function FeaturedEvents() {
               src={spotlight.image}
               alt={spotlight.title}
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
               sizes="(max-width: 700px) 100vw, 60vw"
             />
             <span className="field-photo-label">{spotlight.label}</span>
@@ -118,7 +121,7 @@ export default function FeaturedEvents() {
               {spotlight.isVideo && <Video className="w-3.5 h-3.5 text-[#df6827]" />}
               <span>{spotlight.label}</span>
             </p>
-            <h3 style={{ whiteSpace: "pre-line" }}>{spotlight.title}</h3>
+            <h3 style={{ whiteSpace: "pre-line" }}><TextWithNgFlag text={spotlight.title} /></h3>
             <p>{spotlight.summary}</p>
             <Link href={spotlightHref} className="home-link">
               <span>{spotlight.isVideo ? "Watch NTA Broadcast & View 50 Photos" : "Explore the campaign"}</span>
@@ -130,12 +133,12 @@ export default function FeaturedEvents() {
           {outreaches.map(story => (
             <article key={story.href}>
               <Link href={story.href} className="field-secondary-photo" aria-label={story.title}>
-                <Image src={story.image} alt={story.alt} fill className="object-cover" sizes="(max-width: 700px) 100vw, 50vw" />
+                <Image src={story.image} alt={story.alt} fill className="object-cover object-top" sizes="(max-width: 700px) 100vw, 50vw" />
               </Link>
               <div className="field-story-caption">
                 <div>
                   <p className="home-label">{story.category}</p>
-                  <h3><Link href={story.href}>{story.title}</Link></h3>
+                  <h3><Link href={story.href}><TextWithNgFlag text={story.title} /></Link></h3>
                   {story.date && story.location && (
                     <p className="text-xs mt-1.5 opacity-80 font-medium">
                       {`${story.date} · ${story.location}`}

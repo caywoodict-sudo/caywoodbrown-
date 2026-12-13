@@ -26,21 +26,11 @@ import {
   Share2
 } from "lucide-react"
 import HeroFoliage from "@/components/hero-foliage"
+import { NgFlag } from "@/components/ng-flag"
+import PhotoGallery, { type GalleryPhotoItem } from "@/components/photo-gallery"
 import photosData from "@/lib/national-convergence-photos.json"
 
-interface PhotoItem {
-  name: string
-  localPath: string
-  cloudinaryUrl: string
-  caption: string
-  tag: string
-  isCover?: boolean
-  isVIP?: boolean
-  width?: number
-  height?: number
-}
-
-const photos: PhotoItem[] = photosData
+const photos: GalleryPhotoItem[] = photosData
 
 const filterTags = [
   "All Photos",
@@ -53,29 +43,7 @@ const filterTags = [
 ]
 
 export default function NationalConvergencePage() {
-  const [activeFilter, setActiveFilter] = useState("All Photos")
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
-
-  const filteredPhotos = activeFilter === "All Photos"
-    ? photos
-    : photos.filter((p) => p.tag === activeFilter)
-
-  const currentLightboxPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (lightboxIndex !== null) {
-      setLightboxIndex((prev) => (prev! > 0 ? prev! - 1 : filteredPhotos.length - 1))
-    }
-  }
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (lightboxIndex !== null) {
-      setLightboxIndex((prev) => (prev! < filteredPhotos.length - 1 ? prev! + 1 : 0))
-    }
-  }
 
   return (
     <div className="home-page min-h-screen bg-[#faf7f0]">
@@ -103,7 +71,7 @@ export default function NationalConvergencePage() {
           </div>
 
           <h1 className="font-serif text-[clamp(2.1rem,4.2vw,4.2rem)] font-medium leading-[1.14] text-[#faf7f0] max-w-4xl">
-            National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) &amp; SSB (SB.713)
+            National Convergence on Nigeria’s Health Financing Reform Bills: BHCPF (SB.886) &amp; SSB (SB.713) <NgFlag className="ml-1.5" />
           </h1>
 
           <p className="mt-5 text-base sm:text-xl text-[#f6ce40] font-semibold max-w-3xl leading-relaxed">
@@ -198,7 +166,7 @@ export default function NationalConvergencePage() {
                 </span>
               </p>
               <span className="text-[#c7ed9f] font-mono shrink-0">
-                Duration: 30.5 MB Broadcast Feature
+                Duration: 3:39 · 30.5 MB
               </span>
             </div>
           </div>
@@ -215,7 +183,7 @@ export default function NationalConvergencePage() {
               alt="Senator Dr. Ipalibo Harry Banigo and Caywood Brown Foundation leadership arriving at Onomo Allure Abuja"
               fill
               priority
-              className="object-cover"
+              className="object-cover object-[center_20%]"
               sizes="(max-width: 1024px) 100vw, 1100px"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 sm:p-8 text-white">
@@ -485,128 +453,18 @@ export default function NationalConvergencePage() {
         </div>
       </section>
 
-      {/* ─── 5. INTERACTIVE 50-PHOTO GALLERY ─── */}
-      <section className="py-16 bg-[#f2ebd9]/70 border-t border-[#00521a]/10">
-        <div className="home-shell max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#00521a] block mb-2">
-              Visual Documentation
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#173421] font-medium">
-              National Convergence Photo Gallery (50 Photos)
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#173421]/75">
-              Explore 50 high-resolution photographs documenting plenary debates, ministerial keynotes, partner deliberations, and communiqué adoption at Onomo Allure Abuja.
-            </p>
-
-            {/* Filter Buttons */}
-            <div className="flex flex-wrap justify-center gap-2 mt-6">
-              {filterTags.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => setActiveFilter(tag)}
-                  className={`text-xs font-semibold px-4 py-2 rounded-full transition-all ${
-                    activeFilter === tag
-                      ? "bg-[#00521a] text-white shadow-md scale-105"
-                      : "bg-white text-[#173421]/80 hover:bg-[#00521a]/10 border border-[#00521a]/15"
-                  }`}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Photo Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPhotos.map((photo, index) => (
-              <div
-                key={photo.name}
-                onClick={() => setLightboxIndex(index)}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#12291b] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-[#00521a]/15"
-              >
-                <Image
-                  src={photo.cloudinaryUrl}
-                  alt={photo.caption}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-end">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#f6ce40] text-[#142118] self-start mb-1.5">
-                    {photo.tag}
-                  </span>
-                  <p className="text-xs text-white line-clamp-2 leading-relaxed font-medium">
-                    {photo.caption}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center text-xs text-[#173421]/60">
-            Showing {filteredPhotos.length} of {photos.length} event photographs · Click any photo to expand in high-definition lightbox
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 6. LIGHTBOX MODAL ─── */}
-      {lightboxIndex !== null && currentLightboxPhoto && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          onClick={() => setLightboxIndex(null)}
-        >
-          <button
-            onClick={() => setLightboxIndex(null)}
-            className="absolute top-5 right-5 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50"
-            aria-label="Close photo preview"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          <button
-            onClick={handlePrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50 hidden sm:block"
-            aria-label="Previous photo"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          <button
-            onClick={handleNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50 hidden sm:block"
-            aria-label="Next photo"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          <div
-            className="relative max-w-4xl max-h-[85vh] w-full flex flex-col items-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative w-full aspect-[4/3] max-h-[70vh] rounded-2xl overflow-hidden bg-black shadow-2xl">
-              <Image
-                src={currentLightboxPhoto.cloudinaryUrl}
-                alt={currentLightboxPhoto.caption}
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="mt-4 text-center text-white px-4 max-w-2xl">
-              <span className="text-xs uppercase font-bold tracking-wider text-[#f6ce40] block mb-1">
-                {currentLightboxPhoto.tag} · Photo {lightboxIndex + 1} of {filteredPhotos.length}
-              </span>
-              <p className="text-sm text-white/90">
-                {currentLightboxPhoto.caption}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* ─── 5. INTERACTIVE PHOTO GALLERY (PAGINATED) ─── */}
+      <PhotoGallery
+        photos={photos}
+        filterTags={filterTags}
+        initialCount={12}
+        eyebrow="Visual Documentation"
+        heading="National Convergence Photo Gallery"
+        description="Explore high-resolution photographs documenting plenary debates, ministerial keynotes, partner deliberations, and communiqué adoption at Onomo Allure Abuja."
+      />
 
       {/* ─── 7. UNIFIED CALL TO ACTION ─── */}
-      <section className="py-20 bg-[#00521a] text-white text-center relative overflow-hidden">
+      <section className="py-20 bg-[#173421] text-white text-center relative overflow-hidden">
         <div className="home-shell max-w-4xl mx-auto px-4 relative z-10 space-y-6">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#f6ce40]">
             Advocacy · Legislative Action · Universal Health Coverage

@@ -20,7 +20,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // Farm Africa Signature Button Styles
         faForest: "bg-[#00521A] text-white hover:bg-[#003d13] shadow-md shadow-[#00521A]/20 rounded-full font-bold",
-        faFlame: "bg-[#F47E28] text-white hover:bg-[#dc6d1c] shadow-md shadow-[#F47E28]/20 rounded-full font-bold",
+        faFlame: "bg-[#c85a12] text-white hover:bg-[#a94a0d] shadow-md shadow-[#c85a12]/25 rounded-full font-bold",
         faSunshine: "bg-[#F6CE40] text-[#142118] hover:bg-[#e5bf32] shadow-md shadow-[#F6CE40]/20 rounded-full font-bold",
         faGold: "bg-[#F6CE40] text-[#142118] hover:bg-[#e5bf32] shadow-md shadow-[#F6CE40]/20 rounded-full font-bold",
         faMint: "bg-[#C7ED9F] text-[#00521A] hover:bg-[#b8e888] shadow-md rounded-full font-bold",

@@ -18,7 +18,13 @@ export default async function Footer() {
     <footer className="site-footer">
       <div className="home-shell footer-main">
         <div className="footer-brand">
-          <Link href="/" aria-label="Caywood Brown Foundation home"><Image src="/images/caywood-logo.png" alt="Caywood Brown Foundation" width={160} height={116} /></Link>
+          <Link
+            href="/"
+            aria-label="Caywood Brown Foundation home"
+            className="inline-flex items-center justify-center rounded-xl bg-[#faf7f0] p-2 shadow-sm transition-opacity hover:opacity-95"
+          >
+            <Image src="/images/caywood-logo.png" alt="Caywood Brown Foundation" width={110} height={70} className="h-14 w-auto object-contain" />
+          </Link>
           <p>Opening doors for young people.<br />Strengthening our communities.</p>
         </div>
         <nav aria-label="Footer navigation">
@@ -58,22 +64,17 @@ export default async function Footer() {
           </div>
         </div>
       </div>
-      <div className="home-shell footer-bottom sm:pb-6">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-6 w-full mb-8 text-[#faf7f0e6]">
-          <div className="flex items-center gap-5">
+      <div className="home-shell footer-bottom text-[#faf7f0cc]">
+        {socialLinks.length > 0 && (
+          <div className="mb-6 flex items-center gap-5 text-[#faf7f0e6]">
             {socialLinks.map(({ href, label, Icon }) => (
               <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="hover:text-[#c7ed9f] transition-colors">
                 <Icon size={20} />
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-sm">
-            <Link href="#" className="hover:text-[#c7ed9f] transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-[#c7ed9f] transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-[#c7ed9f] transition-colors">Annual Reports</Link>
-          </div>
-        </div>
-        <p>© {new Date().getFullYear()} {settings.foundationName}</p>
+        )}
+        <p>© {new Date().getFullYear()} {settings.foundationName}. All rights reserved.</p>
         <p>Established 2006 · {settings.cacRegistration}</p>
       </div>
     </footer>

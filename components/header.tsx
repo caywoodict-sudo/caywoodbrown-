@@ -111,54 +111,51 @@ export default function Header() {
 
   return (
     <>
-      {/* ─── 1. SOLID / FROSTED HEADER BAR (No collision on scroll) ─── */}
+      {/* ─── 1. CRISP WHITE HEADER BAR (Clean, Official, Premium) ─── */}
       <header
         suppressHydrationWarning
-        className={`site-header fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 px-4 sm:px-8 ${
+        className={`site-header fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 px-4 sm:px-8 bg-white/95 backdrop-blur-md border-b border-[#00521a]/10 pointer-events-auto ${
           hasScrolled
-            ? "bg-[#12291b] shadow-lg py-2.5 sm:py-3 border-b border-white/10 pointer-events-auto"
-            : "bg-transparent py-3 sm:py-4 pointer-events-none"
+            ? "shadow-md py-2 sm:py-2.5"
+            : "shadow-sm py-2.5 sm:py-3.5"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           
-          {/* Brand Logo: Clean presentation */}
+          {/* Brand Logo: Clean presentation directly on white header */}
           <Link
             href="/"
-            className="pointer-events-auto flex items-center gap-3 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 rounded-xl"
+            className="pointer-events-auto flex items-center transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00521a] focus-visible:outline-offset-4 rounded-xl"
             aria-label="Caywood Brown Foundation home"
           >
-            <div className="header-logo bg-white/95 px-3 py-1.5 rounded-xl border border-white/60 flex items-center justify-center">
-              <Image
-                src="/images/caywood-logo-nav.png"
-                alt="Caywood Brown Foundation"
-                width={130}
-                height={85}
-                className="h-8 sm:h-9 w-auto object-contain"
-                priority
-              />
-            </div>
-            <span className="header-wordmark">Caywood Brown<span>Foundation</span></span>
+            <Image
+              src="/images/caywood-logo.png"
+              alt="Caywood Brown Foundation"
+              width={160}
+              height={90}
+              className="h-9 sm:h-11 w-auto object-contain"
+              priority
+            />
           </Link>
 
           {/* Desktop Primary Nav Links */}
-          <nav className="pointer-events-auto hidden lg:flex items-center gap-7">
-            <Link href="/about" className="text-sm font-semibold text-[#faf7f0] hover:text-[#f6ce40] transition-colors">
+          <nav className="pointer-events-auto hidden lg:flex items-center gap-8">
+            <Link href="/about" className="text-sm font-semibold text-[#142118] hover:text-[#00521a] transition-colors">
               About
             </Link>
-            <Link href="/programs" className="text-sm font-semibold text-[#faf7f0] hover:text-[#f6ce40] transition-colors">
+            <Link href="/programs" className="text-sm font-semibold text-[#142118] hover:text-[#00521a] transition-colors">
               Programmes
             </Link>
-            <Link href="/events" className="text-sm font-semibold text-[#faf7f0] hover:text-[#f6ce40] transition-colors">
+            <Link href="/events" className="text-sm font-semibold text-[#142118] hover:text-[#00521a] transition-colors">
               Campaigns
             </Link>
-            <Link href="/contact" className="text-sm font-semibold text-[#faf7f0] hover:text-[#f6ce40] transition-colors">
+            <Link href="/contact" className="text-sm font-semibold text-[#142118] hover:text-[#00521a] transition-colors">
               Contact
             </Link>
           </nav>
 
-          {/* Desktop Center Menu Pill (Compact & balanced Farm Africa style) */}
-          <div className="pointer-events-auto hidden sm:block">
+          {/* Tablet Menu Pill (shown sm..md; desktop uses inline nav links) */}
+          <div className="pointer-events-auto hidden sm:block lg:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="group flex items-center gap-2.5 bg-[#00521a] hover:bg-[#006822] text-[#faf7f0] px-6 py-2 rounded-full shadow-md border border-white/20 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -222,19 +219,19 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#00521a] text-[#faf7f0] flex flex-col justify-between"
+            className="fixed inset-0 z-50 w-screen max-w-full overflow-y-auto overflow-x-hidden bg-[#173421] text-[#faf7f0] flex flex-col justify-between"
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
           >
             {/* Top Bar inside Drawer */}
-            <div className="sticky top-0 z-10 bg-[#00521a]/95 backdrop-blur-md border-b border-white/10 px-6 sm:px-12 py-4 flex items-center justify-between">
+            <div className="sticky top-0 z-10 w-full bg-[#173421]/95 backdrop-blur-md border-b border-white/10 px-5 sm:px-12 py-4 flex items-center justify-between gap-3">
               <Link
                 href="/"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-3"
+                className="flex items-center gap-3 min-w-0"
               >
-                <div className="bg-white px-3 py-1 rounded-xl shadow-sm">
+                <div className="bg-[#faf7f0] px-2.5 py-1 rounded-xl shadow-sm shrink-0">
                   <Image
                     src="/images/caywood-logo-nav.png"
                     alt="Caywood Brown Foundation"
@@ -243,15 +240,15 @@ export default function Header() {
                     className="h-7 w-auto object-contain"
                   />
                 </div>
-                <div className="hidden sm:flex flex-col text-left">
-                  <span className="font-serif text-sm font-bold text-[#faf7f0]">Caywood Brown Foundation</span>
+                <div className="hidden sm:flex flex-col text-left min-w-0">
+                  <span className="font-serif text-sm font-bold text-[#faf7f0] truncate">Caywood Brown Foundation</span>
                   <span className="text-[10px] uppercase tracking-widest text-[#c7ed9f]">Est. 2006 · {settings.cacRegistration}</span>
                 </div>
               </Link>
 
               <button
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#faf7f0] text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#faf7f0] text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 aria-label="Close navigation menu"
               >
                 <X className="h-4 w-4" />
@@ -260,8 +257,8 @@ export default function Header() {
             </div>
 
             {/* Main Menu Grid: Clean, Compact, High-Contrast */}
-            <div className="container max-w-6xl mx-auto px-6 sm:px-12 py-10 sm:py-14 flex-1">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+            <div className="w-full max-w-6xl mx-auto px-5 sm:px-12 py-8 sm:py-14 flex-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
                 {navSections.map((section) => (
                   <div key={section.title} className="space-y-4">
                     {section.href ? (
@@ -297,17 +294,17 @@ export default function Header() {
               </div>
 
               {/* Direct Contact & Action Bar in Drawer */}
-              <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-[#faf7f0]/80">
-                <div className="flex flex-wrap items-center gap-6">
+              <div className="mt-10 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-[#faf7f0]/85">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span>Port Harcourt (HQ) &amp; Abuja</span>
-                  <span>•</span>
+                  <span className="hidden sm:inline" aria-hidden="true">•</span>
                   <a href={`tel:${phone.tel}`} className="hover:text-white underline-offset-4 hover:underline">
                     {phone.display}
                   </a>
-                  <span>•</span>
-                  <a href={`mailto:${settings.officialEmail}`} className="inline-flex items-center gap-1.5 hover:text-white underline-offset-4 hover:underline">
+                  <span className="hidden sm:inline" aria-hidden="true">•</span>
+                  <a href={`mailto:${settings.officialEmail}`} className="inline-flex items-center gap-1.5 hover:text-white underline-offset-4 hover:underline break-all">
                     <span>{settings.officialEmail}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
 
